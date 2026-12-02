@@ -1,11 +1,11 @@
 {
   "project": "Statsfirm Co.",
-  "version": "3.0.0",
-  "pdco_phase": "CONTROL",
+  "version": "3.1.0",
+  "pdco_phase": "OPERATIONS",
   "active_skill": "frontend-ux-hci-architect",
-  "sdlc_stage": "implementation-verification",
+  "sdlc_stage": "maintenance",
   "last_updated": "2026-12-02",
-  "description": "Plataforma comercial corporativa Statsfirm Co. (v3.0 Light Corporate OKLCH + IBM Plex Sans/Mono + Identidad Oficial SFC-CORP-BM-002) y repositorio documental oficial con segmentación modular en docs/05-services y backend BFF Express en landing_page/.",
+  "description": "Plataforma comercial corporativa Statsfirm Co. (v3.1 Light Corporate OKLCH + IBM Plex Sans/Mono + Identidad Oficial SFC-CORP-BM-002 + CTAs de correo contextual prellenado) desplegada en GitHub Pages raíz.",
   "artifacts": [
     "index.html",
     "css/style.css",

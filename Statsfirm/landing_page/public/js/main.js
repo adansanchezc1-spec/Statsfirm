@@ -1,148 +1,149 @@
 /**
- * STATSFIRM CO. — COMMERCIAL CLIENT ENGINE & IHC INTERACTIVITY (v3.0)
- * Enfoque de Interacción Humano-Computador (IHC), WAI-ARIA 1.2 y Heurísticas de Nielsen
- * Cumple con ISO/IEC 25010, WCAG 2.2 AA/AAA, DAMA-BOK y Protocolo Comercial BPMN-01
+ * STATSFIRM CO. — CLIENT INTERACTION & CONTEXTUAL EMAIL ENGINE (v3.1)
+ * Estándares: WAI-ARIA 1.2, WCAG 2.2 AA/AAA, ISO 9241-210 & Heurísticas de Nielsen
  */
 
-let currentLeadSession = {
-  ticket: 'LEAD-2026-8858',
-  companyName: '',
-  contactName: '',
-  email: '',
-  phone: '',
-  priority: 'ESTÁNDAR',
-  slaHours: 2,
-  services: []
+const CONTACT_EMAIL = 'statsfirmco@gmail.com';
+
+/* ==================== CONTEXTUAL EMAIL TEMPLATES ==================== */
+const emailTemplates = {
+  general: {
+    subject: 'Solicitud de diagnóstico y propuesta — Statsfirm Co.',
+    body: [
+      'Hola equipo de Statsfirm Co.,',
+      '',
+      'Deseo solicitar una sesión diagnóstica y propuesta para nuestra empresa. A continuación comparto los datos iniciales:',
+      '',
+      '1. Empresa y sector:',
+      '2. Nombre y cargo:',
+      '3. Teléfono / WhatsApp de contacto:',
+      '4. Solución de interés (ej. Centralización de datos / Tableros BI / IA Predictiva / Software & Nube / Automatización de procesos):',
+      '5. Principal reto o necesidad a resolver:',
+      '6. Plazo estimado o prioridad de inicio:',
+      '7. Disponibilidad sugerida para sesión de 30 min (bajo NDA):',
+      '',
+      'Quedo atento a su respuesta.'
+    ].join('\n')
+  },
+  'data-engineering': {
+    subject: 'Solicitud: Centralización y tuberías de datos (Data Lakehouse)',
+    body: [
+      'Hola equipo de Statsfirm Co.,',
+      '',
+      'Estamos interesados en centralizar nuestros datos en una única fuente de verdad (Data Lakehouse). Estos son los datos iniciales:',
+      '',
+      '1. Empresa y sector:',
+      '2. Nombre y cargo:',
+      '3. Teléfono / WhatsApp:',
+      '4. Sistemas actuales a conectar (ERP, CRM, facturación, inventarios, Excel):',
+      '5. Volumen aproximado o número de fuentes de datos:',
+      '6. Principal problema actual con los reportes o datos:',
+      '7. Disponibilidad para sesión diagnóstica (30 min bajo NDA):',
+      '',
+      'Quedo atento.'
+    ].join('\n')
+  },
+  'bi-analytics': {
+    subject: 'Solicitud: Tableros ejecutivos en tiempo real (BI)',
+    body: [
+      'Hola equipo de Statsfirm Co.,',
+      '',
+      'Buscamos implementar tableros ejecutivos en tiempo real para dirección y operaciones. Comparto los datos iniciales:',
+      '',
+      '1. Empresa y sector:',
+      '2. Nombre y cargo:',
+      '3. Teléfono / WhatsApp:',
+      '4. Áreas y KPIs clave que necesitan monitorear (ventas, margen, cartera, operación):',
+      '5. Herramienta actual o preferida (Power BI, Looker, Superset o por definir):',
+      '6. Fuentes donde reposan hoy los datos:',
+      '7. Disponibilidad para sesión diagnóstica (30 min bajo NDA):',
+      '',
+      'Quedo atento.'
+    ].join('\n')
+  },
+  'ai-data-science': {
+    subject: 'Solicitud: Modelos predictivos e Inteligencia Artificial',
+    body: [
+      'Hola equipo de Statsfirm Co.,',
+      '',
+      'Deseamos explorar modelos predictivos y Machine Learning aplicados al negocio. Datos iniciales:',
+      '',
+      '1. Empresa y sector:',
+      '2. Nombre y cargo:',
+      '3. Teléfono / WhatsApp:',
+      '4. Caso de uso deseado (pronóstico de demanda, optimización de inventario, retención de clientes u otro):',
+      '5. Datos históricos disponibles actualmente:',
+      '6. Impacto de negocio que esperan lograr:',
+      '7. Disponibilidad para sesión diagnóstica (30 min bajo NDA):',
+      '',
+      'Quedo atento.'
+    ].join('\n')
+  },
+  'software-cloud': {
+    subject: 'Solicitud: Portales corporativos y arquitectura Cloud',
+    body: [
+      'Hola equipo de Statsfirm Co.,',
+      '',
+      'Requerimos apoyo en desarrollo de portales / modernización de arquitectura en la nube. Datos iniciales:',
+      '',
+      '1. Empresa y sector:',
+      '2. Nombre y cargo:',
+      '3. Teléfono / WhatsApp:',
+      '4. Tipo de solución requerida (portal web, APIs, migración cloud, optimización de costos FinOps):',
+      '5. Infraestructura o proveedor actual (AWS, Azure, GCP, on-premise):',
+      '6. Reto principal (rendimiento, caídas, escalabilidad o costos):',
+      '7. Disponibilidad para sesión diagnóstica (30 min bajo NDA):',
+      '',
+      'Quedo atento.'
+    ].join('\n')
+  },
+  'process-engineering': {
+    subject: 'Solicitud: Automatización y optimización de procesos (BPMN 2.0)',
+    body: [
+      'Hola equipo de Statsfirm Co.,',
+      '',
+      'Queremos optimizar y automatizar flujos operativos internos. Comparto los datos iniciales:',
+      '',
+      '1. Empresa y sector:',
+      '2. Nombre y cargo:',
+      '3. Teléfono / WhatsApp:',
+      '4. Proceso o área con mayores demoras / reprocesos manuales:',
+      '5. Equipos o áreas involucradas en el flujo:',
+      '6. Herramientas que utilizan hoy (correo, Excel, ERP, formularios):',
+      '7. Disponibilidad para sesión diagnóstica (30 min bajo NDA):',
+      '',
+      'Quedo atento.'
+    ].join('\n')
+  }
 };
 
-/* ==================== GLOBAL HELPER FUNCTIONS ==================== */
+function buildMailtoHref(topicKey) {
+  const tpl = emailTemplates[topicKey] || emailTemplates.general;
+  const subject = encodeURIComponent(tpl.subject);
+  const body = encodeURIComponent(tpl.body);
+  return `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+}
 
 window.scrollToTop = function () {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 
-// System Toast Notification (Heurística 1: Visibilidad del Estado del Sistema)
-window.showToast = function (message, type = 'success') {
-  const container = document.getElementById('toast-container');
-  if (!container) return;
-
-  const toast = document.createElement('div');
-  toast.className = `toast ${type}`;
-
-  const icon = type === 'success' ? '✓' : type === 'error' ? '!' : 'i';
-  const badge = document.createElement('span');
-  badge.style.fontWeight = '700';
-  badge.textContent = icon;
-
-  const text = document.createElement('span');
-  text.textContent = message;
-
-  toast.appendChild(badge);
-  toast.appendChild(text);
-  container.appendChild(toast);
-
-  setTimeout(() => {
-    toast.style.opacity = '0';
-    toast.style.transform = 'translateY(8px)';
-    setTimeout(() => {
-      if (toast.parentNode) toast.parentNode.removeChild(toast);
-    }, 260);
-  }, 3600);
-};
-
-// Copy ticket code to clipboard
-window.copyTicketCode = function () {
-  const ticketEl = document.getElementById('modal-ticket-id');
-  const copyBtn = document.getElementById('copy-ticket-btn');
-  const text = ticketEl ? ticketEl.textContent.trim() : currentLeadSession.ticket;
-
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text)
-      .then(() => onCopySuccess(copyBtn, text))
-      .catch(() => fallbackCopy(text, copyBtn));
-  } else {
-    fallbackCopy(text, copyBtn);
-  }
-};
-
-function fallbackCopy(text, btn) {
-  const textarea = document.createElement('textarea');
-  textarea.value = text;
-  textarea.style.position = 'fixed';
-  textarea.style.opacity = '0';
-  document.body.appendChild(textarea);
-  textarea.select();
-  try {
-    document.execCommand('copy');
-    onCopySuccess(btn, text);
-  } catch (err) {
-    window.showToast('Seleccione y copie manualmente el radicado.', 'error');
-  }
-  document.body.removeChild(textarea);
-}
-
-function onCopySuccess(btn, ticket) {
-  if (btn) {
-    const orig = btn.textContent;
-    btn.textContent = 'Copiado';
-    setTimeout(() => {
-      btn.textContent = orig;
-    }, 1800);
-  }
-  window.showToast(`Radicado copiado: ${ticket}`, 'success');
-}
-
-// Dispatch Email to commercial department with ticket pre-filled
-window.dispatchModalEmail = function () {
-  const ticket = currentLeadSession.ticket || 'LEAD-2026-XXXX';
-  const company = currentLeadSession.companyName || 'Empresa Interesada';
-  const contact = currentLeadSession.contactName || 'Contacto Comercial';
-  const priority = currentLeadSession.priority || 'ALTA';
-  const sla = currentLeadSession.slaHours || 2;
-  const services = currentLeadSession.services && currentLeadSession.services.length > 0
-    ? currentLeadSession.services.join(', ')
-    : 'Solución Integral de Datos e IA';
-
-  const subject = encodeURIComponent(`[${ticket}] Solicitud Comercial Oficial - ${company} (Prioridad ${priority})`);
-  const body = encodeURIComponent(
-    `Estimado Equipo de Ingeniería y Dirección Comercial de Statsfirm Co.,\n\n` +
-    `Confirmo el radicado comercial generado en la plataforma:\n\n` +
-    `- Número de Radicado: ${ticket}\n` +
-    `- Organización / Empresa: ${company}\n` +
-    `- Persona de Contacto: ${contact}\n` +
-    `- Prioridad de Atención: ${priority} (SLA < ${sla}h)\n` +
-    `- Soluciones de Interés: ${services}\n\n` +
-    `Agradezco coordinar la sesión diagnóstica confidencial de 30 minutos (bajo acuerdo NDA).\n\n` +
-    `Atentamente,\n${contact}\n${company}`
-  );
-
-  window.location.href = `mailto:statsfirmco@gmail.com?subject=${subject}&body=${body}`;
-};
-
-// Dispatch WhatsApp chat with commercial department
-window.dispatchModalWhatsApp = function () {
-  const ticket = currentLeadSession.ticket || 'LEAD-2026-XXXX';
-  const company = currentLeadSession.companyName || 'mi empresa';
-  const priority = currentLeadSession.priority || 'ESTÁNDAR';
-
-  const message = encodeURIComponent(
-    `Hola Statsfirm Co. Acabo de radicar la solicitud comercial *${ticket}* en su portal web para *${company}* con prioridad *${priority}*. Deseo coordinar la sesión técnica de 30 minutos.`
-  );
-
-  window.open(`https://wa.me/573246183578?text=${message}`, '_blank', 'noopener,noreferrer');
-};
-
 /* ==================== LIFECYCLE INITIALIZER ==================== */
 document.addEventListener('DOMContentLoaded', () => {
+  initContextualEmailLinks();
   initNavigation();
   initPainSolverEngine();
-  initCalculator();
-  initServicePrefills();
-  initContactForm();
-  initModal();
 });
 
-/* ==================== 1. NAVIGATION, DRAWER & SCROLLSPY ==================== */
+/* ==================== 1. CONTEXTUAL MAILTO LINKS ==================== */
+function initContextualEmailLinks() {
+  document.querySelectorAll('.js-email-cta').forEach(link => {
+    const topic = link.getAttribute('data-email-topic') || 'general';
+    link.setAttribute('href', buildMailtoHref(topic));
+  });
+}
+
+/* ==================== 2. NAVIGATION, DRAWER & SCROLLSPY ==================== */
 function initNavigation() {
   const toggleBtn = document.getElementById('mobile-toggle');
   const drawer = document.getElementById('mobile-drawer');
@@ -195,7 +196,6 @@ function initNavigation() {
       backToTopBtn.classList.toggle('visible', scrollY > 420);
     }
 
-    // ScrollSpy
     let currentId = '';
     const scrollPos = scrollY + 130;
     sections.forEach(sec => {
@@ -216,7 +216,7 @@ function initNavigation() {
   onScroll();
 }
 
-/* ==================== 2. DIAGNOSTIC PAIN-TO-SOLUTION ENGINE ==================== */
+/* ==================== 3. DIAGNOSTIC PAIN-TO-SOLUTION ENGINE ==================== */
 const painData = {
   'pain-excel-chaos': {
     serviceId: 'data-engineering',
@@ -276,7 +276,10 @@ function initPainSolverEngine() {
   const ctaBtn = document.getElementById('display-cta-btn');
   const ctaText = document.getElementById('display-cta-text');
 
-  let currentServiceId = 'data-engineering';
+  // Set initial mailto href for the default active tab
+  if (ctaBtn) {
+    ctaBtn.setAttribute('href', buildMailtoHref('data-engineering'));
+  }
 
   function activateTab(tab) {
     const painId = tab.getAttribute('data-pain-id');
@@ -289,12 +292,10 @@ function initPainSolverEngine() {
       t.setAttribute('aria-selected', String(selected));
     });
 
-    currentServiceId = data.serviceId;
-
     if (panel) {
       panel.setAttribute('aria-labelledby', tab.id);
       panel.classList.remove('animate-swap');
-      void panel.offsetWidth; // trigger reflow for smooth animation
+      void panel.offsetWidth;
       panel.classList.add('animate-swap');
     }
 
@@ -304,12 +305,12 @@ function initPainSolverEngine() {
     if (howEl) howEl.textContent = data.howItWorks;
     if (benefitEl) benefitEl.textContent = data.benefit;
     if (ctaText) ctaText.textContent = data.ctaText;
+    if (ctaBtn) ctaBtn.setAttribute('href', buildMailtoHref(data.serviceId));
   }
 
   tabs.forEach((tab, idx) => {
     tab.addEventListener('click', () => activateTab(tab));
 
-    // WAI-ARIA Tablist Keyboard Navigation
     tab.addEventListener('keydown', (e) => {
       let nextIndex = null;
       if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
@@ -329,395 +330,4 @@ function initPainSolverEngine() {
       }
     });
   });
-
-  if (ctaBtn) {
-    ctaBtn.addEventListener('click', () => {
-      const cotizador = document.getElementById('cotizador');
-      if (cotizador) {
-        cotizador.scrollIntoView({ behavior: 'smooth' });
-        document.querySelectorAll('input[name="calc-service"]').forEach(cb => {
-          cb.checked = cb.value === currentServiceId;
-        });
-        calculateQuoteLive();
-        window.showToast('Solución preseleccionada en la calculadora.', 'info');
-      }
-    });
-  }
-}
-
-/* ==================== 3. INTERACTIVE QUOTE CALCULATOR ==================== */
-function initCalculator() {
-  const volumeRange = document.getElementById('volume-range');
-  const volumeDisplay = document.getElementById('volume-display');
-  const serviceCheckboxes = document.querySelectorAll('input[name="calc-service"]');
-  const urgencyRadios = document.querySelectorAll('input[name="calc-urgency"]');
-
-  if (volumeRange && volumeDisplay) {
-    volumeRange.addEventListener('input', () => {
-      volumeDisplay.textContent = `${volumeRange.value} TB`;
-      calculateQuoteLive();
-    });
-  }
-
-  serviceCheckboxes.forEach(cb => cb.addEventListener('change', calculateQuoteLive));
-  urgencyRadios.forEach(radio => radio.addEventListener('change', calculateQuoteLive));
-
-  calculateQuoteLive();
-}
-
-function calculateQuoteLive() {
-  const selectedServices = Array.from(document.querySelectorAll('input[name="calc-service"]:checked'))
-    .map(cb => cb.value);
-  const vol = parseFloat(document.getElementById('volume-range')?.value) || 10;
-  const urgency = document.querySelector('input[name="calc-urgency"]:checked')?.value || 'estandar';
-
-  const priceEl = document.getElementById('quote-price-val');
-  const timeEl = document.getElementById('quote-time-val');
-  const squadEl = document.getElementById('quote-squad-val');
-  const summaryEl = document.querySelector('.calc-summary');
-  const exportBtn = document.getElementById('transfer-to-form-btn');
-
-  if (!priceEl || !timeEl) return;
-
-  // Canonical Empty State (0 services selected)
-  if (selectedServices.length === 0) {
-    if (summaryEl) summaryEl.classList.add('is-empty');
-    if (exportBtn) exportBtn.disabled = true;
-    priceEl.textContent = 'Seleccione al menos 1 solución';
-    timeEl.textContent = '—';
-    if (squadEl) {
-      squadEl.textContent = 'Marque una o más soluciones a la izquierda para calcular la inversión referencial y la célula sugerida.';
-    }
-    return;
-  }
-
-  if (summaryEl) summaryEl.classList.remove('is-empty');
-  if (exportBtn) exportBtn.disabled = false;
-
-  let minCapex = 0;
-  let maxCapex = 0;
-  let minWeeks = 0;
-  let maxWeeks = 0;
-
-  selectedServices.forEach(id => {
-    switch (id) {
-      case 'data-engineering':
-        minCapex += 7000000; maxCapex += 16000000; minWeeks += 6; maxWeeks += 12; break;
-      case 'bi-analytics':
-        minCapex += 4500000; maxCapex += 9500000; minWeeks += 4; maxWeeks += 8; break;
-      case 'ai-data-science':
-        minCapex += 9000000; maxCapex += 22000000; minWeeks += 8; maxWeeks += 16; break;
-      case 'software-cloud':
-        minCapex += 8000000; maxCapex += 18000000; minWeeks += 6; maxWeeks += 14; break;
-      case 'process-engineering':
-        minCapex += 5000000; maxCapex += 12000000; minWeeks += 4; maxWeeks += 8; break;
-      default:
-        minCapex += 4000000; maxCapex += 9000000; minWeeks += 4; maxWeeks += 6;
-    }
-  });
-
-  let volMult = 1.0;
-  if (vol > 100) volMult = 1.35;
-  else if (vol > 20) volMult = 1.20;
-  else if (vol > 5) volMult = 1.10;
-
-  let urgMult = 1.0;
-  let timeFactor = 1.0;
-  if (urgency === 'inmediata') {
-    urgMult = 1.25;
-    timeFactor = 0.70;
-  } else if (urgency === 'alta') {
-    urgMult = 1.12;
-    timeFactor = 0.85;
-  }
-
-  let synergy = 1.0;
-  if (selectedServices.length >= 4) synergy = 0.82;
-  else if (selectedServices.length >= 2) synergy = 0.90;
-
-  const totalMin = Math.round((minCapex * volMult * urgMult * synergy) / 100000) * 100000;
-  const totalMax = Math.round((maxCapex * volMult * urgMult * synergy) / 100000) * 100000;
-  const finalWeeksMin = Math.max(3, Math.round(minWeeks * timeFactor));
-  const finalWeeksMax = Math.max(5, Math.round(maxWeeks * timeFactor));
-
-  const formatCOP = (num) => '$' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-
-  priceEl.textContent = `${formatCOP(totalMin)} - ${formatCOP(totalMax)} COP`;
-  timeEl.textContent = `${finalWeeksMin} a ${finalWeeksMax} semanas`;
-
-  if (squadEl) {
-    if (selectedServices.length >= 3 || vol > 20) {
-      squadEl.textContent = 'Squad Multidisciplinario Dedicado (Lead Architect, Data Engineers, BI/ML Specialists, Scrum Master)';
-    } else {
-      squadEl.textContent = 'Squad Especializado Ágil (Ingeniero de Datos + Especialista BI/Procesos con entregas cada 15 días)';
-    }
-  }
-}
-
-/* ==================== 4. PREFILL & TRANSFERS ==================== */
-function initServicePrefills() {
-  document.querySelectorAll('.prefill-quote-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const srvId = btn.getAttribute('data-service');
-      const cotizador = document.getElementById('cotizador');
-      if (cotizador) {
-        cotizador.scrollIntoView({ behavior: 'smooth' });
-        document.querySelectorAll('input[name="calc-service"]').forEach(cb => {
-          cb.checked = cb.value === srvId;
-        });
-        calculateQuoteLive();
-        window.showToast('Solución transferida a la calculadora.', 'info');
-      }
-    });
-  });
-
-  const transferBtn = document.getElementById('transfer-to-form-btn');
-  if (transferBtn) {
-    transferBtn.addEventListener('click', () => {
-      const contactSec = document.getElementById('contacto');
-      if (!contactSec) return;
-
-      contactSec.scrollIntoView({ behavior: 'smooth' });
-
-      const calcServices = Array.from(document.querySelectorAll('input[name="calc-service"]:checked'))
-        .map(cb => cb.value);
-
-      document.querySelectorAll('input[name="services"]').forEach(cb => {
-        cb.checked = calcServices.includes(cb.value);
-      });
-
-      const volVal = document.getElementById('volume-range')?.value || 10;
-      const formVol = document.getElementById('dataVolumeTB');
-      if (formVol) formVol.value = volVal;
-
-      const calcUrgency = document.querySelector('input[name="calc-urgency"]:checked')?.value || 'estandar';
-      const formUrgency = document.getElementById('urgency');
-      if (formUrgency) formUrgency.value = calcUrgency;
-
-      const priceText = document.getElementById('quote-price-val')?.textContent || '';
-      const match = priceText.match(/\$([0-9.]+)/);
-      if (match && match[1]) {
-        const num = parseInt(match[1].replace(/\./g, ''), 10);
-        const formBudgetCOP = document.getElementById('budgetCOP');
-        const formBudgetUSD = document.getElementById('budgetUSD');
-        if (formBudgetCOP && !isNaN(num)) formBudgetCOP.value = num;
-        if (formBudgetUSD && !isNaN(num)) formBudgetUSD.value = num;
-      }
-
-      window.showToast('Configuración exportada al formulario comercial.', 'success');
-
-      const compInput = document.getElementById('companyName');
-      if (compInput) {
-        setTimeout(() => compInput.focus(), 450);
-      }
-    });
-  }
-}
-
-/* ==================== 5. BPMN-01 COMMERCIAL CONTACT FORM ==================== */
-function initContactForm() {
-  const form = document.getElementById('lead-commercial-form');
-  const errorBox = document.getElementById('form-error-box');
-  const submitBtn = document.getElementById('submit-lead-btn');
-  const btnText = document.getElementById('submit-btn-text');
-  const btnArrow = document.getElementById('submit-btn-arrow');
-  const btnSpinner = document.getElementById('submit-btn-spinner');
-
-  if (!form) return;
-
-  // Clear inline invalid markers on edit (Heurística 5 + 9)
-  form.querySelectorAll('.field-input, .field-textarea').forEach(field => {
-    field.addEventListener('input', () => {
-      field.classList.remove('is-invalid');
-      if (errorBox && errorBox.style.display === 'block') {
-        errorBox.style.display = 'none';
-      }
-    });
-  });
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (errorBox) {
-      errorBox.style.display = 'none';
-      errorBox.textContent = '';
-    }
-
-    const formData = new FormData(form);
-    const selectedServices = Array.from(form.querySelectorAll('input[name="services"]:checked'))
-      .map(cb => cb.value);
-
-    const payload = {
-      companyName: (formData.get('companyName') || '').toString().trim(),
-      contactName: (formData.get('contactName') || '').toString().trim(),
-      email: (formData.get('email') || '').toString().trim(),
-      phone: (formData.get('phone') || '').toString().trim(),
-      industry: (formData.get('industry') || '').toString().trim(),
-      urgency: (formData.get('urgency') || 'estandar').toString().trim(),
-      dataVolumeTB: parseFloat(formData.get('dataVolumeTB')) || 0,
-      budgetCOP: parseFloat(formData.get('budgetCOP') || formData.get('budgetUSD')) || 0,
-      budgetUSD: parseFloat(formData.get('budgetUSD') || formData.get('budgetCOP')) || 0,
-      services: selectedServices,
-      challengeDescription: (formData.get('challengeDescription') || '').toString().trim()
-    };
-
-    const requiredChecks = [
-      { id: 'companyName', ok: Boolean(payload.companyName) },
-      { id: 'contactName', ok: Boolean(payload.contactName) },
-      { id: 'email', ok: Boolean(payload.email) },
-      { id: 'challengeDescription', ok: Boolean(payload.challengeDescription) }
-    ];
-
-    const missing = requiredChecks.filter(item => !item.ok);
-    if (missing.length > 0) {
-      missing.forEach(item => document.getElementById(item.id)?.classList.add('is-invalid'));
-      document.getElementById(missing[0].id)?.focus();
-      showError('Complete los campos obligatorios marcados con asterisco (*) para generar su radicado.');
-      return;
-    }
-
-    if (!isValidEmail(payload.email)) {
-      const emailEl = document.getElementById('email');
-      emailEl?.classList.add('is-invalid');
-      emailEl?.focus();
-      showError('Ingrese un correo electrónico corporativo con formato válido (ej. nombre@empresa.com).');
-      return;
-    }
-
-    setLoadingState(true);
-
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-
-      if (!response.ok) throw new Error(`HTTP Error ${response.status}`);
-      const data = await response.json();
-      if (!data.success) throw new Error(data.error || 'No se pudo registrar su requerimiento.');
-
-      showSuccessModal(data);
-      form.reset();
-      window.showToast('Solicitud radicada bajo protocolo BPMN-01.', 'success');
-    } catch (err) {
-      console.warn('[Submit Notice] Resilient client fallback activated:', err);
-
-      const simulatedTicket = `LEAD-2026-${Math.floor(1000 + Math.random() * 9000)}`;
-      const priorityMap = { inmediata: 'CRÍTICA', alta: 'ALTA', estandar: 'ESTÁNDAR' };
-      const slaMap = { inmediata: 1, alta: 2, estandar: 4 };
-
-      const fallbackData = {
-        success: true,
-        ticket: simulatedTicket,
-        data: {
-          ...payload,
-          priority: priorityMap[payload.urgency] || 'ESTÁNDAR',
-          slaHours: slaMap[payload.urgency] || 2
-        }
-      };
-
-      try {
-        const stored = JSON.parse(localStorage.getItem('statsfirm_leads') || '[]');
-        stored.push(fallbackData);
-        localStorage.setItem('statsfirm_leads', JSON.stringify(stored));
-      } catch (storageErr) {
-        console.warn('LocalStorage error:', storageErr);
-      }
-
-      showSuccessModal(fallbackData);
-      form.reset();
-      window.showToast('Solicitud radicada con éxito en modo resiliente.', 'success');
-    } finally {
-      setLoadingState(false);
-    }
-  });
-
-  function setLoadingState(loading) {
-    if (submitBtn) submitBtn.disabled = loading;
-    if (btnText) btnText.style.display = loading ? 'none' : 'inline';
-    if (btnArrow) btnArrow.style.display = loading ? 'none' : 'inline-block';
-    if (btnSpinner) btnSpinner.style.display = loading ? 'inline-block' : 'none';
-  }
-
-  function showError(msg) {
-    if (errorBox) {
-      errorBox.textContent = msg;
-      errorBox.style.display = 'block';
-    }
-    window.showToast(msg, 'error');
-  }
-
-  function isValidEmail(email) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  }
-}
-
-/* ==================== 6. MODAL & CONFIRMATION (BPMN-01) ==================== */
-let lastFocusedBeforeModal = null;
-
-function initModal() {
-  const modal = document.getElementById('success-modal');
-  const closeBtn = document.getElementById('modal-close-btn');
-
-  if (!modal || !closeBtn) return;
-
-  closeBtn.addEventListener('click', closeSuccessModal);
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) closeSuccessModal();
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('open')) {
-      closeSuccessModal();
-    }
-  });
-}
-
-function closeSuccessModal() {
-  const modal = document.getElementById('success-modal');
-  if (!modal) return;
-  modal.classList.remove('open');
-  modal.hidden = true;
-  if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') {
-    lastFocusedBeforeModal.focus();
-  }
-}
-
-function showSuccessModal(payload) {
-  const modal = document.getElementById('success-modal');
-  if (!modal) return;
-
-  lastFocusedBeforeModal = document.activeElement;
-
-  const ticket = payload.ticket || 'LEAD-2026-8858';
-  const info = payload.data || {};
-
-  currentLeadSession = {
-    ticket,
-    companyName: info.companyName || 'Empresa Interesada',
-    contactName: info.contactName || 'Contacto Comercial',
-    email: info.email || '',
-    phone: info.phone || '',
-    priority: info.priority || 'ESTÁNDAR',
-    slaHours: info.slaHours || 2,
-    services: info.services || []
-  };
-
-  const ticketEl = document.getElementById('modal-ticket-id');
-  const companyEl = document.getElementById('modal-company-name');
-  const priorityEl = document.getElementById('modal-priority');
-  const slaEl = document.getElementById('modal-sla');
-
-  if (ticketEl) ticketEl.textContent = ticket;
-  if (companyEl) companyEl.textContent = currentLeadSession.companyName;
-  if (priorityEl) priorityEl.textContent = currentLeadSession.priority;
-  if (slaEl) slaEl.textContent = `En menos de ${currentLeadSession.slaHours} horas hábiles`;
-
-  modal.hidden = false;
-  modal.classList.add('open');
-
-  const copyBtn = document.getElementById('copy-ticket-btn');
-  if (copyBtn) {
-    setTimeout(() => copyBtn.focus(), 120);
-  }
 }
