@@ -3,52 +3,77 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Statsfirm Co. — Transformación de Negocios con Datos, IA y Procesos</title>
-  <meta name="description" content="Statsfirm Co. convierte datos dispersos en rentabilidad y certeza operativa: Data Lakehouse, Tableros en Tiempo Real e Inteligencia Artificial Aplicada.">
-  <meta name="keywords" content="Ingeniería de Datos, Tableros Ejecutivos, Business Intelligence, Inteligencia Artificial para Empresas, Automatización de Procesos, Lakehouse">
+  <title>Statsfirm Co. — Ingeniería de Datos, Inteligencia Artificial y Procesos</title>
+  <meta name="description" content="Statsfirm Co. convierte datos dispersos en rentabilidad y certeza operativa: Data Lakehouse, Tableros en Tiempo Real, IA Aplicada y Automatización BPMN.">
+  <meta name="keywords" content="Ingeniería de Datos, Tableros Ejecutivos, Business Intelligence, Inteligencia Artificial para Empresas, Automatización de Procesos, Data Lakehouse, Colombia">
+  <meta name="theme-color" content="#FFFFFF">
 
-  <!-- Google Fonts: Plus Jakarta Sans (High-End Modern Geometric Sans) & JetBrains Mono -->
+  <!-- Corporate Typography: IBM Plex Sans (Display & Body) + IBM Plex Mono (Technical & KPIs) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Custom Stylesheet -->
+  <!-- Official Statsfirm Corporate Design System (Light Corporate Mode) -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" type="image/jpeg" href="assets/logo_icon.jpg">
 </head>
 <body>
-  <!-- Enlace Accesible de Salto al Contenido (IHC & WCAG 2.1 AA) -->
+  <!-- WCAG 2.2 AA Skip Navigation Link -->
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
-  <!-- Barra de progreso de lectura superior -->
+  <!-- Reading Progress Indicator -->
   <div id="reading-progress" aria-hidden="true"></div>
 
-  <!-- ==================== HEADER & NAVBAR ==================== -->
-  <header class="navbar" id="navbar">
-    <div class="container nav-container">
-      <a href="#hero" class="brand-link">
-        <img src="assets/logo_primary.jpg" alt="Statsfirm Co. Logo" class="brand-logo" onerror="this.src='assets/logo_icon.jpg'">
-        <div class="brand-title-wrap">
-          <span class="brand-name">STATSFIRM<span class="text-cobalt"> CO.</span></span>
-          <span class="brand-sub">Datos • IA • Procesos</span>
-        </div>
+  <!-- ==================== STICKY HEADER / NAVBAR ==================== -->
+  <header class="site-header" id="navbar">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-lockup" aria-label="Statsfirm Co. Inicio">
+        <span class="brand-icon-frame" aria-hidden="true">
+          <img src="assets/logo_icon.jpg" alt="" class="brand-icon-img" width="38" height="38">
+        </span>
+        <span class="brand-wordmark">
+          <span class="brand-name">STATSFIRM</span>
+          <span class="brand-suffix">CO.</span>
+        </span>
       </a>
 
-      <nav aria-label="Navegación principal">
-        <ul class="nav-links">
-          <li><a href="#soluciones-dolores" class="nav-link">¿Qué Resolvemos?</a></li>
-          <li><a href="#servicios" class="nav-link">Soluciones</a></li>
-          <li><a href="#identidad" class="nav-link">Identidad</a></li>
-          <li><a href="#comparativa" class="nav-link">Impacto</a></li>
-          <li><a href="#modelos" class="nav-link">Metodología</a></li>
+      <nav class="primary-nav" aria-label="Navegación principal">
+        <ul class="nav-list" id="primary-nav-list">
+          <li><a href="#diagnostico" class="nav-link">Diagnóstico</a></li>
+          <li><a href="#soluciones" class="nav-link">Soluciones</a></li>
+          <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
+          <li><a href="#comparativa" class="nav-link">Comparativa</a></li>
+          <li><a href="#modelos" class="nav-link">Modelos</a></li>
           <li><a href="#cotizador" class="nav-link">Cotizador</a></li>
         </ul>
       </nav>
 
-      <div class="nav-actions">
-        <a href="../" class="btn btn-outline btn-sm" style="border-color: rgba(16,185,129,0.4); color: #10B981;" title="Ir a la división agropecuaria AgroStats">🌱 AgroStats ↗</a>
-        <a href="#contacto" class="btn btn-primary btn-sm">Agendar Diagnóstico</a>
-        <button class="mobile-toggle" id="mobile-toggle" aria-label="Abrir Menú">☰</button>
+      <div class="header-actions">
+        <a href="./agrostats/" class="btn btn-subtle btn-sm nav-agro-link" title="Ir a la división agropecuaria AgroStats">
+          <span>AgroStats</span>
+          <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <a href="#contacto" class="btn btn-primary btn-sm">Hablemos</a>
+        <button type="button" class="mobile-menu-btn" id="mobile-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg class="icon-md icon-menu-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          <svg class="icon-md icon-menu-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <a href="#diagnostico" class="mobile-nav-link">Diagnóstico</a>
+        <a href="#soluciones" class="mobile-nav-link">Soluciones</a>
+        <a href="#nosotros" class="mobile-nav-link">Nosotros</a>
+        <a href="#comparativa" class="mobile-nav-link">Comparativa</a>
+        <a href="#modelos" class="mobile-nav-link">Modelos</a>
+        <a href="#cotizador" class="mobile-nav-link">Cotizador</a>
+        <div class="mobile-drawer-cta">
+          <a href="#contacto" class="btn btn-primary btn-full">Hablemos — Diagnóstico 30 min</a>
+          <a href="./agrostats/" class="btn btn-outline btn-full">División AgroStats ↗</a>
+        </div>
       </div>
     </div>
   </header>
@@ -56,120 +81,203 @@
   <main id="main-content">
     <!-- ==================== HERO SECTION ==================== -->
     <section class="hero-section" id="hero">
-      <div class="container">
-        <div class="hero-center-wrap">
-          <div class="hero-hook-badge">
-            <span class="pulse-dot"></span>
-            <span>Ingeniería de Datos e Inteligencia Artificial • Colombia</span>
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="hero-radial"></div>
+        <div class="hero-grid"></div>
+      </div>
+
+      <div class="container hero-layout">
+        <!-- Left: Value Proposition -->
+        <div class="hero-copy">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Ingeniería de Datos e IA · Colombia</span>
           </div>
 
           <h1 class="hero-title">
-            Tus datos dispersos, convertidos en <span class="gradient-title">rentabilidad y certeza</span>
+            Tus datos dispersos, convertidos en
+            <span class="text-gradient">rentabilidad y certeza</span>
           </h1>
 
-          <p class="hero-subtitle">
-            Ayudamos a empresas y startups en Colombia a erradicar el desorden de hojas de cálculo, tomar decisiones ejecutivas en tiempo real y automatizar su operación con IA.
+          <p class="hero-lead">
+            Ayudamos a empresas y startups en Colombia a dejar atrás el desorden de hojas de cálculo, decidir en tiempo real y automatizar su operación con IA.
           </p>
 
-          <div class="hero-actions">
-            <a href="#cotizador" class="btn btn-primary">
-              <span>Calcular Inversión en COP</span>
-              <span>→</span>
+          <div class="hero-cta-row">
+            <a href="#diagnostico" class="btn btn-primary btn-lg">
+              <span>Encuentra tu solución</span>
+              <svg class="icon-sm btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
-            <a href="#contacto" class="btn btn-outline">
-              <span>Agendar Diagnóstico (30 min)</span>
+            <a href="#cotizador" class="btn btn-outline btn-lg">
+              <span>Calcular inversión</span>
             </a>
           </div>
 
-          <div class="hero-trust-row">
-            <div class="trust-item">
-              <span class="trust-check">✓</span>
-              <span>SLA &lt; 2h garantizado</span>
-            </div>
-            <div class="trust-item">
-              <span class="trust-check">✓</span>
-              <span>Acuerdo de Confidencialidad NDA</span>
-            </div>
-            <div class="trust-item">
-              <span class="trust-check">✓</span>
-              <span>Precios claros en Pesos Colombianos (COP)</span>
-            </div>
-            <div class="trust-item">
-              <span class="trust-check">✓</span>
+          <ul class="hero-trust-grid" aria-label="Garantías corporativas">
+            <li class="trust-item">
+              <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Respuesta en menos de 2 h</span>
+            </li>
+            <li class="trust-item">
+              <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Acuerdo de confidencialidad NDA</span>
+            </li>
+            <li class="trust-item">
+              <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
+              <span>Precios claros en COP</span>
+            </li>
+            <li class="trust-item">
+              <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
               <span>Entregables cada 15 días</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== IHC DIAGNÓSTICO: DE DOLOR A SOLUCIÓN ==================== -->
-    <section class="section-spacing" id="soluciones-dolores">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-badge">Diagnóstico Interactivo Rápido</span>
-          <h2 class="section-title">¿Cuál es el dolor principal de tu empresa hoy?</h2>
-          <p class="section-subtitle">
-            Selecciona tu síntoma operativo. Te mostramos la solución exacta y el impacto económico en tu negocio:
-          </p>
+            </li>
+          </ul>
         </div>
 
-        <!-- Selector de Dolores (IHC Tabs) -->
-        <div class="pain-selector-tabs" id="pain-tabs-container">
-          <button class="pain-tab-btn active" data-pain-id="pain-excel-chaos">
-            <span class="pain-tab-icon">📊</span>
-            <span>Caos en Excel y Cifras que no Cuadran</span>
-          </button>
-          <button class="pain-tab-btn" data-pain-id="pain-blind-decisions">
-            <span class="pain-tab-icon">👁️</span>
-            <span>Decisiones a Ciegas o Reportes Lentos</span>
-          </button>
-          <button class="pain-tab-btn" data-pain-id="pain-inventory-churn">
-            <span class="pain-tab-icon">📉</span>
-            <span>Stock Parado y Fuga de Clientes</span>
-          </button>
-          <button class="pain-tab-btn" data-pain-id="pain-bottlenecks">
-            <span class="pain-tab-icon">⏳</span>
-            <span>Procesos Manuales y Trabas Internas</span>
-          </button>
-          <button class="pain-tab-btn" data-pain-id="pain-flaky-software">
-            <span class="pain-tab-icon">💻</span>
-            <span>Sistemas Lentos o Caídas en Nube</span>
-          </button>
-        </div>
-
-        <!-- Tarjeta Dinámica de Solución -->
-        <div class="solution-display-card" id="solution-display-card">
-          <!-- Lado Izquierdo: El Dolor -->
-          <div class="pain-col-problem">
-            <span class="pain-tag-danger">El Problema Operativo</span>
-            <h3 class="pain-question-h3" id="display-pain-question">
-              ¿Nuestros reportes en Excel nunca coinciden entre departamentos?
-            </h3>
-            <p class="pain-symptom-desc" id="display-pain-symptom">
-              Ventas tiene una cifra, Finanzas otra y Operaciones una tercera. Horas perdidas en juntas discutiendo quién tiene la información correcta.
-            </p>
-          </div>
-
-          <!-- Lado Derecho: La Solución Statsfirm -->
-          <div class="pain-col-solution">
-            <span class="solution-tag-success">Solución Statsfirm Co.</span>
-            <h3 class="solution-title-h3" id="display-solution-title">
-              Data Lakehouse & Única Fuente de Verdad
-            </h3>
-            <p class="solution-desc" id="display-solution-how">
-              Conectamos tus sistemas (facturación, CRM, inventarios) a un repositorio centralizado. Los datos se estandarizan solos, sin archivos sueltos.
-            </p>
-            <div class="benefit-box">
-              <span class="benefit-icon">💰</span>
-              <span class="benefit-text" id="display-solution-benefit">
-                Cero tiempo perdido en conciliar reportes. Una sola verdad indiscutible para toda la junta directiva.
+        <!-- Right: Executive Dashboard Telemetry Card -->
+        <div class="hero-visual">
+          <div class="dashboard-card" role="region" aria-label="Vista previa de tablero ejecutivo en tiempo real">
+            <div class="dashboard-card-head">
+              <div>
+                <p class="dashboard-eyebrow">MARGEN OPERATIVO</p>
+                <p class="dashboard-metric tabular-nums">+23,4%</p>
+              </div>
+              <span class="live-badge">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span>En vivo</span>
               </span>
             </div>
-            <div>
-              <button class="btn btn-emerald" id="display-cta-btn">
+
+            <div class="dashboard-chart" role="img" aria-label="Evolución ascendente del margen operativo tras implementación de Lakehouse">
+              <div class="chart-bar-wrap" data-tooltip="Mes 1: +8,2%">
+                <div class="chart-bar" style="--bar-h: 38%; --bar-o: 0.45;"></div>
+              </div>
+              <div class="chart-bar-wrap" data-tooltip="Mes 2: +11,4%">
+                <div class="chart-bar" style="--bar-h: 52%; --bar-o: 0.50;"></div>
+              </div>
+              <div class="chart-bar-wrap" data-tooltip="Mes 3: +10,1%">
+                <div class="chart-bar" style="--bar-h: 45%; --bar-o: 0.56;"></div>
+              </div>
+              <div class="chart-bar-wrap" data-tooltip="Mes 4: +14,6%">
+                <div class="chart-bar" style="--bar-h: 63%; --bar-o: 0.61;"></div>
+              </div>
+              <div class="chart-bar-wrap" data-tooltip="Mes 5: +13,8%">
+                <div class="chart-bar" style="--bar-h: 58%; --bar-o: 0.67;"></div>
+              </div>
+              <div class="chart-bar-wrap" data-tooltip="Mes 6: +17,2%">
+                <div class="chart-bar" style="--bar-h: 74%; --bar-o: 0.72;"></div>
+              </div>
+              <div class="chart-bar-wrap" data-tooltip="Mes 7: +16,5%">
+                <div class="chart-bar" style="--bar-h: 69%; --bar-o: 0.78;"></div>
+              </div>
+              <div class="chart-bar-wrap" data-tooltip="Mes 8: +20,9%">
+                <div class="chart-bar" style="--bar-h: 86%; --bar-o: 0.84;"></div>
+              </div>
+              <div class="chart-bar-wrap" data-tooltip="Mes 9: +19,7%">
+                <div class="chart-bar" style="--bar-h: 80%; --bar-o: 0.90;"></div>
+              </div>
+              <div class="chart-bar-wrap" data-tooltip="Mes 10: +23,4%">
+                <div class="chart-bar" style="--bar-h: 94%; --bar-o: 1;"></div>
+              </div>
+            </div>
+
+            <div class="dashboard-kpis">
+              <div class="kpi-tile">
+                <span class="kpi-val tabular-nums">12</span>
+                <span class="kpi-lbl">Fuentes unificadas</span>
+              </div>
+              <div class="kpi-tile">
+                <span class="kpi-val tabular-nums">0</span>
+                <span class="kpi-lbl">Reportes manuales</span>
+              </div>
+              <div class="kpi-tile">
+                <span class="kpi-val tabular-nums">&minus;60%</span>
+                <span class="kpi-lbl">Ciclo de procesos</span>
+              </div>
+            </div>
+
+            <div class="dashboard-foot">
+              <span class="dashboard-foot-code">LAKEHOUSE · DAMA-BOK · SLA 99.9%</span>
+              <span class="dashboard-foot-brand">STATSFIRM CO.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 1: DIAGNÓSTICO RÁPIDO ==================== -->
+    <section class="section-block" id="diagnostico">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-eyebrow">DIAGNÓSTICO RÁPIDO</p>
+          <h2 class="section-title">¿Cuál es el dolor principal de tu empresa hoy?</h2>
+          <p class="section-subtitle">
+            Elige el síntoma que más se parece a tu día a día y te mostramos la solución exacta y su impacto económico.
+          </p>
+        </header>
+
+        <div class="diagnostic-grid" id="soluciones-dolores">
+          <!-- Vertical Tablist (Left) -->
+          <div class="pain-tablist" role="tablist" aria-label="Síntomas operativos principales" id="pain-tabs-container">
+            <button type="button" class="pain-tab active" role="tab" id="tab-excel" aria-selected="true" aria-controls="pain-panel" data-pain-id="pain-excel-chaos">
+              <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+              <span>Caos en Excel y cifras que no cuadran</span>
+            </button>
+
+            <button type="button" class="pain-tab" role="tab" id="tab-blind" aria-selected="false" aria-controls="pain-panel" data-pain-id="pain-blind-decisions">
+              <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              <span>Decisiones a ciegas o reportes lentos</span>
+            </button>
+
+            <button type="button" class="pain-tab" role="tab" id="tab-churn" aria-selected="false" aria-controls="pain-panel" data-pain-id="pain-inventory-churn">
+              <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M9 13a4.5 4.5 0 0 0 3-4"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M12 13h4"/><path d="M12 18h6a2 2 0 0 1 2 2v1"/><path d="M12 8h8"/><path d="M16 8V5a2 2 0 0 1 2-2"/><circle cx="16" cy="13" r=".5"/><circle cx="18" cy="3" r=".5"/><circle cx="20" cy="21" r=".5"/><circle cx="20" cy="8" r=".5"/></svg>
+              <span>Stock parado y fuga de clientes</span>
+            </button>
+
+            <button type="button" class="pain-tab" role="tab" id="tab-bottlenecks" aria-selected="false" aria-controls="pain-panel" data-pain-id="pain-bottlenecks">
+              <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>
+              <span>Procesos manuales y trabas internas</span>
+            </button>
+
+            <button type="button" class="pain-tab" role="tab" id="tab-software" aria-selected="false" aria-controls="pain-panel" data-pain-id="pain-flaky-software">
+              <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+              <span>Sistemas lentos o caídas en la nube</span>
+            </button>
+          </div>
+
+          <!-- Dynamic Solution Tabpanel (Right) -->
+          <div class="pain-panel" id="pain-panel" role="tabpanel" aria-labelledby="tab-excel">
+            <div class="pain-cards-row" id="solution-display-card">
+              <article class="diag-card diag-card-problem">
+                <p class="diag-tag tag-danger">EL PROBLEMA</p>
+                <h3 class="diag-heading" id="display-pain-question">
+                  ¿Nuestros reportes en Excel nunca coinciden entre departamentos?
+                </h3>
+                <p class="diag-body" id="display-pain-symptom">
+                  Ventas tiene una cifra, Finanzas otra y Operaciones una tercera. Horas perdidas en juntas discutiendo quién tiene la información correcta.
+                </p>
+              </article>
+
+              <article class="diag-card diag-card-solution">
+                <p class="diag-tag tag-primary">LA SOLUCIÓN</p>
+                <h3 class="diag-heading" id="display-solution-title">
+                  Data Lakehouse &amp; única fuente de verdad
+                </h3>
+                <p class="diag-body" id="display-solution-how">
+                  Conectamos tus sistemas (facturación, CRM, inventarios) a un repositorio centralizado. Los datos se estandarizan solos, sin archivos sueltos.
+                </p>
+              </article>
+            </div>
+
+            <div class="impact-banner">
+              <p class="impact-text">
+                <strong class="impact-label">Impacto:</strong>
+                <span id="display-solution-benefit">
+                  Cero tiempo perdido en conciliar reportes. Una sola verdad indiscutible para toda la junta directiva.
+                </span>
+              </p>
+              <button type="button" class="btn btn-primary btn-md" id="display-cta-btn">
                 <span id="display-cta-text">Unificar los datos de mi empresa</span>
-                <span>→</span>
+                <svg class="icon-sm btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </button>
             </div>
           </div>
@@ -177,675 +285,829 @@
       </div>
     </section>
 
-    <!-- ==================== 5 LÍNEAS DE SOLUCIÓN (BENTO GRID MODERNO) ==================== -->
-    <section class="section-spacing" id="servicios">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-badge">Portafolio de Especialidades</span>
-          <h2 class="section-title">Nuestras 5 Soluciones Empresariales</h2>
+    <!-- ==================== SECCIÓN 2: PORTAFOLIO (BENTO GRID 2+1 / 3) ==================== -->
+    <section class="section-block" id="soluciones">
+      <div class="container" id="servicios">
+        <header class="section-head">
+          <p class="section-eyebrow">PORTAFOLIO DE ESPECIALIDADES</p>
+          <h2 class="section-title">Cinco soluciones orientadas a resultados financieros</h2>
           <p class="section-subtitle">
-            Ingeniería de alta fidelidad orientada a resultados financieros, sin tecnicismos innecesarios.
+            Ingeniería de alta precisión construida bajo estándares internacionales, sin tecnicismos innecesarios.
           </p>
-        </div>
+        </header>
 
-        <div class="services-grid">
-          <!-- CARD 1 -->
-          <div class="service-card" id="srv-data-engineering">
+        <div class="bento-grid">
+          <!-- CARD 01 (SPANS 2 COLS ON DESKTOP) -->
+          <article class="service-card bento-wide" id="srv-data-engineering">
             <div class="service-card-top">
-              <span class="service-line-chip">01 / INFRAESTRUCTURA</span>
-              <span class="service-icon-bubble">🔌</span>
+              <div class="service-icon-box" aria-hidden="true">
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+              </div>
+              <span class="service-index">01 · Infraestructura</span>
             </div>
-            <h3 class="service-card-title">Centralización y Tuberías de Datos</h3>
-            <p class="service-card-desc">
+
+            <h3 class="service-title">Centralización y tuberías de datos</h3>
+            <p class="service-desc">
               Conectamos tu facturación, CRM, inventarios y hojas de cálculo en un repositorio central inmutable, limpio y sin duplicados.
             </p>
-            <ul class="service-feature-list">
-              <li><span>✓</span> Única fuente oficial de la verdad</li>
-              <li><span>✓</span> Sincronización continua automatizada 24/7</li>
-              <li><span>✓</span> Gobernanza y auditoría estándar DAMA-BOK</li>
+
+            <ul class="service-checks">
+              <li>
+                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Única fuente oficial de la verdad</span>
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Sincronización continua automatizada 24/7</span>
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Gobernanza y auditoría estándar DAMA-BOK</span>
+              </li>
             </ul>
 
-            <button class="tech-toggle-btn" onclick="toggleTech('tech-01')">
-              <span>Especificaciones técnicas (CTO)</span>
-              <span>▾</span>
-            </button>
-            <div class="tech-accordion-box" id="tech-01">
-              <p>Lakehouse 3 Capas (Bronze, Silver, Gold), Apache Kafka, dbt Core, Apache Spark, Delta Lake, Snowflake / Databricks.</p>
-            </div>
-
-            <div class="service-card-footer">
-              <button class="btn btn-outline btn-sm prefill-quote-btn" data-service="data-engineering" style="width: 100%;">
-                Cotizar Solución →
+            <div class="service-footer">
+              <details class="tech-details">
+                <summary class="tech-summary">
+                  <span>Especificaciones técnicas</span>
+                  <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+                <p class="tech-stack-box">
+                  Lakehouse 3 Capas (Bronze, Silver, Gold), Apache Kafka, dbt Core, Apache Spark, Delta Lake, Snowflake / Databricks.
+                </p>
+              </details>
+              <button type="button" class="link-action prefill-quote-btn" data-service="data-engineering">
+                <span>Cotizar solución</span>
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </button>
             </div>
-          </div>
+          </article>
 
-          <!-- CARD 2 -->
-          <div class="service-card" id="srv-bi-analytics">
+          <!-- CARD 02 -->
+          <article class="service-card" id="srv-bi-analytics">
             <div class="service-card-top">
-              <span class="service-line-chip">02 / VISUALIZACIÓN</span>
-              <span class="service-icon-bubble">📊</span>
+              <div class="service-icon-box" aria-hidden="true">
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              </div>
+              <span class="service-index">02 · Visualización</span>
             </div>
-            <h3 class="service-card-title">Tableros Ejecutivos en Tiempo Real</h3>
-            <p class="service-card-desc">
+
+            <h3 class="service-title">Tableros ejecutivos en tiempo real</h3>
+            <p class="service-desc">
               Pantallas de control limpias y accesibles desde laptop o celular para ver ventas, márgenes y rentabilidad al minuto.
             </p>
-            <ul class="service-feature-list">
-              <li><span>✓</span> Métricas comerciales y financieras en vivo</li>
-              <li><span>✓</span> Alertas automáticas ante desviaciones o riesgos</li>
-              <li><span>✓</span> Cero esperas a cierres contables mensuales</li>
+
+            <ul class="service-checks">
+              <li>
+                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Métricas comerciales y financieras en vivo</span>
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Alertas automáticas ante desviaciones o riesgos</span>
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Cero esperas a cierres contables mensuales</span>
+              </li>
             </ul>
 
-            <button class="tech-toggle-btn" onclick="toggleTech('tech-02')">
-              <span>Especificaciones técnicas (CTO)</span>
-              <span>▾</span>
-            </button>
-            <div class="tech-accordion-box" id="tech-02">
-              <p>Power BI Embedded, Looker, Apache Superset, Semantic Layering, Data Marts Star/Snowflake Schema.</p>
-            </div>
-
-            <div class="service-card-footer">
-              <button class="btn btn-outline btn-sm prefill-quote-btn" data-service="bi-analytics" style="width: 100%;">
-                Cotizar Solución →
+            <div class="service-footer">
+              <details class="tech-details">
+                <summary class="tech-summary">
+                  <span>Especificaciones técnicas</span>
+                  <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+                <p class="tech-stack-box">
+                  Power BI Embedded, Looker, Apache Superset, Semantic Layering, Data Marts Star/Snowflake Schema.
+                </p>
+              </details>
+              <button type="button" class="link-action prefill-quote-btn" data-service="bi-analytics">
+                <span>Cotizar solución</span>
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </button>
             </div>
-          </div>
+          </article>
 
-          <!-- CARD 3 -->
-          <div class="service-card" id="srv-ai-data-science">
+          <!-- CARD 03 -->
+          <article class="service-card" id="srv-ai-data-science">
             <div class="service-card-top">
-              <span class="service-line-chip">03 / INTELIGENCIA ARTIFICIAL</span>
-              <span class="service-icon-bubble">🤖</span>
+              <div class="service-icon-box" aria-hidden="true">
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 13h4"/><path d="M12 18h6a2 2 0 0 1 2 2v1"/><path d="M12 8h8"/><circle cx="16" cy="13" r=".5"/><circle cx="20" cy="8" r=".5"/></svg>
+              </div>
+              <span class="service-index">03 · Inteligencia artificial</span>
             </div>
-            <h3 class="service-card-title">Modelos Predictivos y Machine Learning</h3>
-            <p class="service-card-desc">
+
+            <h3 class="service-title">Modelos predictivos y machine learning</h3>
+            <p class="service-desc">
               Algoritmos matemáticos que anticipan la demanda, evitan sobre-stock en bodega y alertan fuga de clientes antes de que ocurra.
             </p>
-            <ul class="service-feature-list">
-              <li><span>✓</span> Pronóstico de demanda de alta precisión</li>
-              <li><span>✓</span> Detección temprana de clientes en riesgo de abandono</li>
-              <li><span>✓</span> Modelos desplegados en producción real (MLOps)</li>
+
+            <ul class="service-checks">
+              <li>
+                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Pronóstico de demanda de alta precisión</span>
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Detección temprana de clientes en riesgo</span>
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Modelos desplegados en producción (MLOps)</span>
+              </li>
             </ul>
 
-            <button class="tech-toggle-btn" onclick="toggleTech('tech-03')">
-              <span>Especificaciones técnicas (CTO)</span>
-              <span>▾</span>
-            </button>
-            <div class="tech-accordion-box" id="tech-03">
-              <p>Scikit-learn, XGBoost, PyTorch, MLflow, Feature Store, Pipelines CI/CD MLOps con monitoreo de Drift.</p>
-            </div>
-
-            <div class="service-card-footer">
-              <button class="btn btn-outline btn-sm prefill-quote-btn" data-service="ai-data-science" style="width: 100%;">
-                Cotizar Solución →
+            <div class="service-footer">
+              <details class="tech-details">
+                <summary class="tech-summary">
+                  <span>Especificaciones técnicas</span>
+                  <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+                <p class="tech-stack-box">
+                  Scikit-learn, XGBoost, PyTorch, MLflow, Feature Store, Pipelines CI/CD MLOps con monitoreo de Drift.
+                </p>
+              </details>
+              <button type="button" class="link-action prefill-quote-btn" data-service="ai-data-science">
+                <span>Cotizar solución</span>
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </button>
             </div>
-          </div>
+          </article>
 
-          <!-- CARD 4 -->
-          <div class="service-card" id="srv-software-cloud">
+          <!-- CARD 04 -->
+          <article class="service-card" id="srv-software-cloud">
             <div class="service-card-top">
-              <span class="service-line-chip">04 / SOFTWARE & NUBE</span>
-              <span class="service-icon-bubble">☁️</span>
+              <div class="service-icon-box" aria-hidden="true">
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+              </div>
+              <span class="service-index">04 · Software &amp; nube</span>
             </div>
-            <h3 class="service-card-title">Portales y Nube de Alta Disponibilidad</h3>
-            <p class="service-card-desc">
+
+            <h3 class="service-title">Portales y nube de alta disponibilidad</h3>
+            <p class="service-desc">
               Aplicaciones empresariales rápidas y seguras, con arquitectura bancaria resiliente y costos de servidor optimizados.
             </p>
-            <ul class="service-feature-list">
-              <li><span>✓</span> Portales de clientes e interfaces web ágiles</li>
-              <li><span>✓</span> Cero caídas en fechas clave con auto-escalado</li>
-              <li><span>✓</span> Reducción y control de costos en AWS, Azure o GCP</li>
+
+            <ul class="service-checks">
+              <li>
+                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Portales de clientes e interfaces web ágiles</span>
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Cero caídas en fechas clave con auto-escalado</span>
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Control de costos FinOps en AWS, Azure o GCP</span>
+              </li>
             </ul>
 
-            <button class="tech-toggle-btn" onclick="toggleTech('tech-04')">
-              <span>Especificaciones técnicas (CTO)</span>
-              <span>▾</span>
-            </button>
-            <div class="tech-accordion-box" id="tech-04">
-              <p>Microservicios Go/Node/Python, Kubernetes, Terraform IaC, OAuth 2.0 / mTLS, Arquitectura Hexagonal.</p>
-            </div>
-
-            <div class="service-card-footer">
-              <button class="btn btn-outline btn-sm prefill-quote-btn" data-service="software-cloud" style="width: 100%;">
-                Cotizar Solución →
+            <div class="service-footer">
+              <details class="tech-details">
+                <summary class="tech-summary">
+                  <span>Especificaciones técnicas</span>
+                  <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+                <p class="tech-stack-box">
+                  Microservicios Go/Node/Python, Kubernetes, Terraform IaC, OAuth 2.0 / mTLS, Arquitectura Hexagonal.
+                </p>
+              </details>
+              <button type="button" class="link-action prefill-quote-btn" data-service="software-cloud">
+                <span>Cotizar solución</span>
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </button>
             </div>
-          </div>
+          </article>
 
-          <!-- CARD 5 -->
-          <div class="service-card" id="srv-process-engineering">
+          <!-- CARD 05 -->
+          <article class="service-card" id="srv-process-engineering">
             <div class="service-card-top">
-              <span class="service-line-chip">05 / PROCESOS</span>
-              <span class="service-icon-bubble">⚡</span>
+              <div class="service-icon-box" aria-hidden="true">
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>
+              </div>
+              <span class="service-index">05 · Procesos</span>
             </div>
-            <h3 class="service-card-title">Automatización y Eliminación de Trabas</h3>
-            <p class="service-card-desc">
+
+            <h3 class="service-title">Automatización y eliminación de trabas</h3>
+            <p class="service-desc">
               Radiografiamos tus operaciones, quitamos pasos redundantes y automatizamos tareas mecánicas con flujos digitales.
             </p>
-            <ul class="service-feature-list">
-              <li><span>✓</span> Reducción del tiempo de ciclo hasta un 60%</li>
-              <li><span>✓</span> Cero formatos en papel o aprobaciones perdidas</li>
-              <li><span>✓</span> Colaboradores enfocados en valor y rentabilidad</li>
+
+            <ul class="service-checks">
+              <li>
+                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Reducción del tiempo de ciclo hasta un 60%</span>
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Cero formatos en papel o aprobaciones perdidas</span>
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Equipos enfocados en valor y rentabilidad</span>
+              </li>
             </ul>
 
-            <button class="tech-toggle-btn" onclick="toggleTech('tech-05')">
-              <span>Especificaciones técnicas (CTO)</span>
-              <span>▾</span>
-            </button>
-            <div class="tech-accordion-box" id="tech-05">
-              <p>Modelado BPMN 2.0 ejecutable, motores Camunda 7/8 Zeebe, Minería de Procesos (Process Mining), TOGAF ADM.</p>
-            </div>
-
-            <div class="service-card-footer">
-              <button class="btn btn-outline btn-sm prefill-quote-btn" data-service="process-engineering" style="width: 100%;">
-                Cotizar Solución →
+            <div class="service-footer">
+              <details class="tech-details">
+                <summary class="tech-summary">
+                  <span>Especificaciones técnicas</span>
+                  <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+                <p class="tech-stack-box">
+                  Modelado BPMN 2.0 ejecutable, motores Camunda 7/8 Zeebe, Minería de Procesos (Process Mining), TOGAF ADM.
+                </p>
+              </details>
+              <button type="button" class="link-action prefill-quote-btn" data-service="process-engineering">
+                <span>Cotizar solución</span>
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </button>
             </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ==================== IDENTIDAD CORPORATIVA (COMPACTA & INSPIRADORA) ==================== -->
-    <section class="section-spacing" id="identidad">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-badge">Fundamentos de la Firma</span>
-          <h2 class="section-title">Nuestra Identidad y Compromiso</h2>
+    <!-- ==================== SECCIÓN 3: FUNDAMENTOS / NOSOTROS ==================== -->
+    <section class="section-block" id="nosotros">
+      <div class="container" id="identidad">
+        <header class="section-head">
+          <p class="section-eyebrow">FUNDAMENTOS</p>
+          <h2 class="section-title">No vendemos horas. Construimos capacidades.</h2>
           <p class="section-subtitle">
-            No vendemos horas de consultoría genérica. Construimos capacidades permanentes para tu negocio.
+            Capacidades permanentes de ingeniería y gobierno del dato que se quedan en tu negocio cuando terminamos.
           </p>
-        </div>
+        </header>
 
-        <div class="identity-grid">
-          <div class="identity-card">
-            <div class="identity-top">
-              <span class="identity-icon">🧭</span>
-              <span class="identity-label">Razón de Ser</span>
-            </div>
-            <h3 class="identity-title">Propósito</h3>
-            <p class="identity-text">
+        <!-- Seamless 3-column hairline split -->
+        <div class="identity-split">
+          <article class="identity-col">
+            <p class="identity-kicker">RAZÓN DE SER</p>
+            <h3 class="identity-heading text-gradient">Propósito</h3>
+            <p class="identity-copy">
               Liberar el potencial de las organizaciones resolviendo sus desafíos más complejos con ingeniería de datos y software escalable, transformando incertidumbre en ventaja competitiva cuantificable.
             </p>
-          </div>
+          </article>
 
-          <div class="identity-card">
-            <div class="identity-top">
-              <span class="identity-icon">🚀</span>
-              <span class="identity-label">Lo que Hacemos</span>
-            </div>
-            <h3 class="identity-title">Misión</h3>
-            <p class="identity-text">
+          <article class="identity-col">
+            <p class="identity-kicker">LO QUE HACEMOS</p>
+            <h3 class="identity-heading text-gradient">Misión</h3>
+            <p class="identity-copy">
               Diseñar e implementar capacidades soberanas de Datos, IA y Procesos para medianas y grandes empresas, acelerando su transición hacia operaciones guiadas por el valor y la certeza matemática.
             </p>
-          </div>
+          </article>
 
-          <div class="identity-card">
-            <div class="identity-top">
-              <span class="identity-icon">🔭</span>
-              <span class="identity-label">Hacia Dónde Vamos</span>
-            </div>
-            <h3 class="identity-title">Visión</h3>
-            <p class="identity-text">
+          <article class="identity-col">
+            <p class="identity-kicker">HACIA DÓNDE VAMOS</p>
+            <h3 class="identity-heading text-gradient">Visión</h3>
+            <p class="identity-copy">
               Consolidarnos como la firma referente de ingeniería de datos y transformación digital en Iberoamérica, reconocida por crear valor medible y desarrollar tecnología de vanguardia en nuestro laboratorio Innova Lab.
             </p>
+          </article>
+        </div>
+
+        <!-- Institutional Dark-Slate Brand Strip (Innova Lab Emblem — Brand Manual §4.3) -->
+        <div class="innova-banner" aria-label="División de investigación aplicada Statsfirm Innova Lab">
+          <div class="innova-logo-wrap">
+            <img src="assets/logo_innova.jpg" alt="Statsfirm Innova Lab — División de I+D Aplicado" class="innova-logo-img" loading="lazy">
+          </div>
+          <div class="innova-copy">
+            <p class="innova-eyebrow">I+D APLICADO · SUITE SAAS PROPIETARIA</p>
+            <h3 class="innova-title">Respaldados por la doctrina técnica de Statsfirm Innova Lab</h3>
+            <p class="innova-desc">
+              Cada proyecto hereda aceleradores validados en nuestra división de investigación: arquitectura de 3 capas, gobierno DAMA-BOK, rigor BPMN 2.0 y calidad certificable bajo ISO/IEC 25010.
+            </p>
+          </div>
+          <div class="innova-badges">
+            <span class="innova-chip">Doctrina 3 Capas</span>
+            <span class="innova-chip">DAMA-BOK v2</span>
+            <span class="innova-chip">ISO/IEC 25010</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TABLA COMPARATIVA (EL SALTO CUÁNTICO) ==================== -->
-    <section class="section-spacing" id="comparativa">
+    <!-- ==================== SECCIÓN 4: COMPARATIVA (ANTES Y DESPUÉS) ==================== -->
+    <section class="section-block" id="comparativa">
       <div class="container">
-        <div class="section-header">
-          <span class="section-badge">El Salto Cuántico</span>
+        <header class="section-head">
+          <p class="section-eyebrow">ANTES Y DESPUÉS</p>
           <h2 class="section-title">¿Qué cambia con Statsfirm Co.?</h2>
           <p class="section-subtitle">
-            Comparativa directa entre la operación tradicional con fricción y una empresa respaldada por ingeniería de precisión:
+            La operación tradicional con fricción frente a una empresa respaldada por ingeniería de precisión.
           </p>
-        </div>
+        </header>
 
-        <div class="comparison-card">
-          <div class="comp-table">
-            <div class="comp-row header">
-              <div class="col-aspect">Área Operativa</div>
-              <div class="col-before">Operación Tradicional</div>
-              <div class="col-after">Con Statsfirm Co.</div>
+        <div class="compare-table" role="table" aria-label="Comparativa operativa sin y con Statsfirm Co.">
+          <div class="compare-head" role="row">
+            <div role="columnheader">ÁREA</div>
+            <div role="columnheader">SIN STATSFIRM</div>
+            <div role="columnheader" class="col-after-head">CON STATSFIRM</div>
+          </div>
+
+          <div class="compare-row" role="row">
+            <div class="compare-area" role="cell">Cifras y reportes</div>
+            <div class="compare-before" role="cell">
+              <svg class="cmp-icon cmp-no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              <span>Archivos de Excel que no cuadran y discusiones de junta</span>
             </div>
-
-            <div class="comp-row">
-              <div class="col-aspect"><strong>Cifras y Reportes</strong></div>
-              <div class="col-before"><span class="cross">✕</span> Archivos de Excel que no cuadran y discusiones de junta</div>
-              <div class="col-after"><span class="check">✓</span> Única fuente de verdad oficial y datos unificados</div>
+            <div class="compare-after" role="cell">
+              <svg class="cmp-icon cmp-yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Única fuente de verdad oficial y datos unificados</span>
             </div>
+          </div>
 
-            <div class="comp-row">
-              <div class="col-aspect"><strong>Toma de Decisiones</strong></div>
-              <div class="col-before"><span class="cross">✕</span> Por intuición o esperando 15 días al cierre contable</div>
-              <div class="col-after"><span class="check">✓</span> Tableros ejecutivos en vivo desde móvil o computadora</div>
+          <div class="compare-row" role="row">
+            <div class="compare-area" role="cell">Toma de decisiones</div>
+            <div class="compare-before" role="cell">
+              <svg class="cmp-icon cmp-no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              <span>Por intuición o esperando 15 días al cierre contable</span>
             </div>
-
-            <div class="comp-row">
-              <div class="col-aspect"><strong>Inteligencia Artificial</strong></div>
-              <div class="col-before"><span class="cross">✕</span> Herramientas aisladas de moda sin impacto económico</div>
-              <div class="col-after"><span class="check">✓</span> Modelos de demanda que reducen sobre-stock y aumentan margen</div>
+            <div class="compare-after" role="cell">
+              <svg class="cmp-icon cmp-yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Tableros ejecutivos en vivo desde móvil o computadora</span>
             </div>
+          </div>
 
-            <div class="comp-row">
-              <div class="col-aspect"><strong>Trámites y Procesos</strong></div>
-              <div class="col-before"><span class="cross">✕</span> Cadenas de correos interminables y retrasos a clientes</div>
-              <div class="col-after"><span class="check">✓</span> Flujos digitales automatizados que reducen ciclos en 60%</div>
+          <div class="compare-row" role="row">
+            <div class="compare-area" role="cell">Inteligencia artificial</div>
+            <div class="compare-before" role="cell">
+              <svg class="cmp-icon cmp-no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              <span>Herramientas aisladas de moda sin impacto económico</span>
             </div>
+            <div class="compare-after" role="cell">
+              <svg class="cmp-icon cmp-yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Modelos de demanda que reducen sobre-stock y aumentan margen</span>
+            </div>
+          </div>
 
-            <div class="comp-row">
-              <div class="col-aspect"><strong>Equipo de Trabajo</strong></div>
-              <div class="col-before"><span class="cross">✕</span> Meses buscando perfiles que rotan y no entienden de negocio</div>
-              <div class="col-after"><span class="check">✓</span> Squad de élite multidisciplinario con entregas cada 15 días</div>
+          <div class="compare-row" role="row">
+            <div class="compare-area" role="cell">Trámites y procesos</div>
+            <div class="compare-before" role="cell">
+              <svg class="cmp-icon cmp-no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              <span>Cadenas de correos interminables y retrasos a clientes</span>
+            </div>
+            <div class="compare-after" role="cell">
+              <svg class="cmp-icon cmp-yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Flujos digitales automatizados que reducen ciclos en 60%</span>
+            </div>
+          </div>
+
+          <div class="compare-row" role="row">
+            <div class="compare-area" role="cell">Equipo de trabajo</div>
+            <div class="compare-before" role="cell">
+              <svg class="cmp-icon cmp-no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              <span>Meses buscando perfiles que rotan y no entienden de negocio</span>
+            </div>
+            <div class="compare-after" role="cell">
+              <svg class="cmp-icon cmp-yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Squad multidisciplinario con entregas cada 15 días</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== CÓMO TRABAJAMOS ==================== -->
-    <section class="section-spacing" id="modelos">
+    <!-- ==================== SECCIÓN 5: MODELOS DE TRABAJO ==================== -->
+    <section class="section-block" id="modelos">
       <div class="container">
-        <div class="section-header">
-          <span class="section-badge">Modelos de Trabajo</span>
-          <h2 class="section-title">Esquemas Flexibles de Vinculación</h2>
+        <header class="section-head">
+          <p class="section-eyebrow">MODELOS DE TRABAJO</p>
+          <h2 class="section-title">Esquemas flexibles de vinculación</h2>
           <p class="section-subtitle">
-            Asignamos el equipo especializado según las metas y el presupuesto de tu empresa:
+            Asignamos el equipo especializado según las metas operativas y el presupuesto de tu empresa.
           </p>
-        </div>
+        </header>
 
         <div class="models-grid">
-          <div class="model-card featured">
-            <span class="model-badge">Modalidad Preferida</span>
+          <article class="model-card model-featured">
+            <span class="model-pill-featured">Más elegido</span>
             <h3 class="model-title">Squad as a Service</h3>
             <p class="model-desc">
               Una célula completa de ingenieros, científicos de datos y arquitectos asignados a tu empresa, trabajando en sprints con entregables tangibles cada 15 días.
             </p>
-            <div class="model-tags">
-              <span>Lead Architect</span>
-              <span>Data Engineers</span>
-              <span>AI Specialist</span>
-              <span>BI Lead</span>
-              <span>Scrum Master</span>
+            <div class="chip-list">
+              <span class="meta-chip">Lead Architect</span>
+              <span class="meta-chip">Data Engineers</span>
+              <span class="meta-chip">AI Specialist</span>
+              <span class="meta-chip">BI Lead</span>
+              <span class="meta-chip">Scrum Master</span>
             </div>
-            <a href="#cotizador" class="btn btn-primary" style="width: 100%;">Estimar Inversión de Squad →</a>
-          </div>
+            <div class="model-action">
+              <a href="#cotizador" class="btn btn-primary btn-md">
+                <span>Estimar inversión de Squad</span>
+                <svg class="icon-sm btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </div>
+          </article>
 
-          <div class="model-card">
-            <span class="model-badge neutral">Objetivo Definido</span>
-            <h3 class="model-title">Proyecto por Hitos (Fixed-Scope)</h3>
+          <article class="model-card">
+            <h3 class="model-title">Proyecto por hitos</h3>
             <p class="model-desc">
-              Ideal para requerimientos concretos (ej. unificar 3 sistemas en 90 días). Diagnosticamos el estado actual, fijamos costo y plazo cerrado, y garantizamos el resultado.
+              Para requerimientos concretos (ej. unificar 3 sistemas en 90 días). Diagnosticamos, fijamos costo y plazo cerrado, y garantizamos el resultado.
             </p>
-            <div class="model-tags">
-              <span>Alcance Cerrado</span>
-              <span>Costo Fijo</span>
-              <span>Fecha Pactada</span>
-              <span>Garantía de Entrega</span>
+            <div class="chip-list">
+              <span class="meta-chip">Alcance cerrado</span>
+              <span class="meta-chip">Costo fijo</span>
+              <span class="meta-chip">Fecha pactada</span>
+              <span class="meta-chip">Garantía de entrega</span>
             </div>
-            <a href="#contacto" class="btn btn-outline" style="width: 100%;">Solicitar Alcance Cerrado →</a>
-          </div>
+            <div class="model-action">
+              <a href="#contacto" class="btn btn-outline btn-md">
+                <span>Solicitar alcance cerrado</span>
+                <svg class="icon-sm btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ==================== COTIZADOR EN VIVO ==================== -->
-    <section class="section-spacing" id="cotizador">
+    <!-- ==================== SECCIÓN 6: CALCULADORA DE INVERSIÓN EN COP ==================== -->
+    <section class="section-block" id="cotizador">
       <div class="container">
-        <div class="section-header">
-          <span class="section-badge">Transparencia Total</span>
-          <h2 class="section-title">Calculadora de Inversión y Plazos</h2>
+        <header class="section-head">
+          <p class="section-eyebrow">TRANSPARENCIA FINANCIERA</p>
+          <h2 class="section-title">Calculadora de inversión y plazos</h2>
           <p class="section-subtitle">
-            Selecciona los componentes requeridos para obtener un rango financiero y cronograma al instante:
+            Selecciona las soluciones y escala de tu empresa para obtener un rango referencial en COP y cronograma al instante.
           </p>
-        </div>
+        </header>
 
-        <div class="calc-box">
-          <!-- Opciones de entrada -->
-          <div class="calc-inputs">
-            <h4 class="calc-group-title">1. Selecciona las Soluciones Requeridas:</h4>
-            <div class="calc-checkbox-grid">
-              <label class="calc-chip">
-                <input type="checkbox" name="calc-service" value="data-engineering" checked>
-                <span><strong>01. Centralización & Lakehouse</strong> (Unificar ERP, CRM y Excels)</span>
-              </label>
-              <label class="calc-chip">
-                <input type="checkbox" name="calc-service" value="bi-analytics" checked>
-                <span><strong>02. Tableros Ejecutivos en Vivo</strong> (Power BI / Looker)</span>
-              </label>
-              <label class="calc-chip">
-                <input type="checkbox" name="calc-service" value="ai-data-science">
-                <span><strong>03. Inteligencia Artificial Predictiva</strong> (Demanda & Clientes)</span>
-              </label>
-              <label class="calc-chip">
-                <input type="checkbox" name="calc-service" value="software-cloud">
-                <span><strong>04. Software & Nube Resiliente</strong> (Portales y APIs seguras)</span>
-              </label>
-              <label class="calc-chip">
-                <input type="checkbox" name="calc-service" value="process-engineering">
-                <span><strong>05. Automatización de Procesos</strong> (BPMN 2.0 y flujos ágiles)</span>
-              </label>
+        <div class="calc-grid">
+          <!-- Inputs Card -->
+          <div class="calc-card">
+            <div class="calc-step">
+              <h3 class="calc-step-title">1. Soluciones requeridas</h3>
+              <div class="calc-options">
+                <label class="calc-option">
+                  <input type="checkbox" name="calc-service" value="data-engineering" checked>
+                  <span class="calc-option-text">
+                    <strong>01. Centralización &amp; Lakehouse</strong>
+                    <small>Unificar ERP, CRM, facturación y hojas de cálculo</small>
+                  </span>
+                </label>
+
+                <label class="calc-option">
+                  <input type="checkbox" name="calc-service" value="bi-analytics" checked>
+                  <span class="calc-option-text">
+                    <strong>02. Tableros Ejecutivos en Vivo</strong>
+                    <small>Power BI / Looker / Superset en tiempo real</small>
+                  </span>
+                </label>
+
+                <label class="calc-option">
+                  <input type="checkbox" name="calc-service" value="ai-data-science">
+                  <span class="calc-option-text">
+                    <strong>03. Inteligencia Artificial Predictiva</strong>
+                    <small>Demanda, inventarios y retención de clientes</small>
+                  </span>
+                </label>
+
+                <label class="calc-option">
+                  <input type="checkbox" name="calc-service" value="software-cloud">
+                  <span class="calc-option-text">
+                    <strong>04. Software &amp; Nube Resiliente</strong>
+                    <small>Portales corporativos, APIs y FinOps cloud</small>
+                  </span>
+                </label>
+
+                <label class="calc-option">
+                  <input type="checkbox" name="calc-service" value="process-engineering">
+                  <span class="calc-option-text">
+                    <strong>05. Automatización de Procesos</strong>
+                    <small>Modelado BPMN 2.0 y flujos digitales ágiles</small>
+                  </span>
+                </label>
+              </div>
             </div>
 
-            <h4 class="calc-group-title" style="margin-top: 1.5rem;">
-              2. Volumen Estimado de Datos: <span id="volume-display" class="text-cobalt">10 TB</span>
-            </h4>
-            <input type="range" id="volume-range" min="1" max="150" value="10" step="1" class="calc-range-slider">
-            <div class="calc-range-labels">
-              <span>Empresa Mediana (1 TB)</span>
-              <span>Corporativo (50 TB)</span>
-              <span>Enterprise Masivo (150+ TB)</span>
+            <div class="calc-step">
+              <div class="calc-step-head">
+                <label for="volume-range" class="calc-step-title">2. Volumen estimado de datos</label>
+                <span id="volume-display" class="volume-badge tabular-nums">10 TB</span>
+              </div>
+              <input type="range" id="volume-range" min="1" max="150" value="10" step="1" class="range-slider">
+              <div class="range-scale">
+                <span>Mediana (1 TB)</span>
+                <span>Corporativo (50 TB)</span>
+                <span>Enterprise (150+ TB)</span>
+              </div>
             </div>
 
-            <h4 class="calc-group-title" style="margin-top: 1.5rem;">3. Urgencia Operativa:</h4>
-            <div class="calc-urgency-row">
-              <label class="urgency-pill">
-                <input type="radio" name="calc-urgency" value="estandar" checked>
-                <span>Planificado</span>
-              </label>
-              <label class="urgency-pill">
-                <input type="radio" name="calc-urgency" value="alta">
-                <span>Prioritario (&lt; 30 días)</span>
-              </label>
-              <label class="urgency-pill">
-                <input type="radio" name="calc-urgency" value="inmediata">
-                <span>Inmediato Fast-Track</span>
-              </label>
+            <div class="calc-step">
+              <h3 class="calc-step-title">3. Urgencia operativa</h3>
+              <div class="urgency-grid" role="radiogroup" aria-label="Urgencia operativa">
+                <label class="urgency-option">
+                  <input type="radio" name="calc-urgency" value="estandar" checked>
+                  <span>Planificado</span>
+                </label>
+                <label class="urgency-option">
+                  <input type="radio" name="calc-urgency" value="alta">
+                  <span>Prioritario (&lt; 30 días)</span>
+                </label>
+                <label class="urgency-option">
+                  <input type="radio" name="calc-urgency" value="inmediata">
+                  <span>Inmediato Fast-Track</span>
+                </label>
+              </div>
             </div>
           </div>
 
-          <!-- Panel de salida / cotización -->
-          <div class="calc-summary-panel">
-            <span class="calc-summary-header">ESTIMACIÓN EN TIEMPO REAL</span>
+          <!-- Estimation Summary Panel -->
+          <aside class="calc-summary" aria-live="polite">
+            <p class="summary-kicker">ESTIMACIÓN EN TIEMPO REAL</p>
 
-            <div class="calc-price-card">
-              <span class="price-label">Rango Estimado de Inversión (COP)</span>
-              <span class="price-number" id="quote-price-val">$11.400.000 - $25.200.000 COP</span>
+            <div class="summary-price-box">
+              <span class="summary-label">Rango estimado de inversión (COP)</span>
+              <strong class="summary-price tabular-nums" id="quote-price-val">$11.400.000 - $25.200.000 COP</strong>
             </div>
 
-            <div class="calc-meta-grid">
-              <div class="calc-meta-item">
-                <span class="meta-label">Cronograma Estimado</span>
-                <span class="meta-val" id="quote-time-val">10 a 20 semanas</span>
+            <div class="summary-metrics">
+              <div class="summary-metric-item">
+                <span class="summary-label">Cronograma estimado</span>
+                <strong class="summary-val tabular-nums" id="quote-time-val">10 a 20 semanas</strong>
               </div>
-              <div class="calc-meta-item">
-                <span class="meta-label">Frecuencia de Entregas</span>
-                <span class="meta-val text-emerald">Cada 15 Días</span>
+              <div class="summary-metric-item">
+                <span class="summary-label">Frecuencia de entregas</span>
+                <strong class="summary-val text-brand">Cada 15 días</strong>
               </div>
             </div>
 
-            <div class="calc-squad-box">
-              <span class="squad-title">Configuración de Squad Sugerido:</span>
-              <p class="squad-desc" id="quote-squad-val">
-                Squad Especializado Ágil (Lead Architect, Data Engineers, BI Specialist, Scrum Master)
+            <div class="summary-squad">
+              <span class="summary-label">Configuración de Squad sugerido</span>
+              <p class="summary-squad-desc" id="quote-squad-val">
+                Squad Especializado Ágil (Ingeniero de Datos + Especialista BI/Procesos con entregas cada 15 días)
               </p>
             </div>
 
-            <button type="button" class="btn btn-primary" id="transfer-to-form-btn" style="width: 100%;">
-              <span>Exportar Configuración al Formulario</span>
-              <span>↓</span>
+            <button type="button" class="btn btn-primary btn-lg btn-full" id="transfer-to-form-btn">
+              <span>Exportar configuración al formulario</span>
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
             </button>
-            <span class="calc-footnote">* Rango referencial sin costos ocultos. Se afina en sesión diagnóstica.</span>
+
+            <p class="summary-note">
+              Rango referencial sin costos ocultos. Se ajusta con exactitud en la sesión diagnóstica bajo NDA.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 7: CONTACTO OFICIAL (PROTOCOLO BPMN-01) ==================== -->
+    <section class="section-block" id="contacto">
+      <div class="container">
+        <div class="contact-layout">
+          <!-- Left: SLA & Direct Channels -->
+          <div class="contact-info">
+            <p class="section-eyebrow">ATENCIÓN COMERCIAL DIRECTA</p>
+            <h2 class="section-title">Agendemos una sesión diagnóstica de 30 minutos</h2>
+            <p class="section-subtitle">
+              Sin costo ni compromiso comercial. Evaluamos la madurez de tus datos y te entregamos una hoja de ruta clara de implementación.
+            </p>
+
+            <div class="sla-card">
+              <div class="sla-icon-box" aria-hidden="true">
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <div>
+                <h3 class="sla-title">SLA Contractual de Respuesta &lt; 2 horas</h3>
+                <p class="sla-desc">
+                  Cada solicitud genera un radicado oficial bajo nuestro <strong>Protocolo BPMN-01</strong> con compromiso de respuesta en menos de 2 horas hábiles.
+                </p>
+              </div>
+            </div>
+
+            <div class="channel-list">
+              <a href="mailto:statsfirmco@gmail.com" class="channel-item">
+                <span class="channel-icon" aria-hidden="true">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </span>
+                <span>
+                  <small class="channel-label">Correo oficial</small>
+                  <strong class="channel-val">statsfirmco@gmail.com</strong>
+                </span>
+              </a>
+
+              <a href="https://wa.me/573246183578" target="_blank" rel="noopener noreferrer" class="channel-item">
+                <span class="channel-icon" aria-hidden="true">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                </span>
+                <span>
+                  <small class="channel-label">WhatsApp corporativo</small>
+                  <strong class="channel-val">+57 324 618 3578 ↗</strong>
+                </span>
+              </a>
+
+              <div class="channel-item channel-static">
+                <span class="channel-icon" aria-hidden="true">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <span>
+                  <small class="channel-label">Confidencialidad</small>
+                  <strong class="channel-val">Firma de acuerdo NDA antes de compartir datos</strong>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Clean Corporate Form -->
+          <div class="form-card">
+            <h3 class="form-title">Solicitud de diagnóstico oficial</h3>
+            <p class="form-subtitle">Ingresa tus datos para generar tu radicado comercial.</p>
+
+            <div class="form-alert-error" id="form-error-box" role="alert" aria-live="assertive"></div>
+
+            <form id="lead-commercial-form" novalidate>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="companyName">Nombre de la empresa <span class="req">*</span></label>
+                  <input type="text" id="companyName" name="companyName" class="field-input" placeholder="Ej. Corporación Andina" required autocomplete="organization">
+                </div>
+                <div class="form-field">
+                  <label for="contactName">Tu nombre y cargo <span class="req">*</span></label>
+                  <input type="text" id="contactName" name="contactName" class="field-input" placeholder="Ej. Juan Pérez, Gerente de Operaciones" required autocomplete="name">
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="email">Correo corporativo <span class="req">*</span></label>
+                  <input type="email" id="email" name="email" class="field-input" placeholder="jperez@empresa.com" required autocomplete="email">
+                </div>
+                <div class="form-field">
+                  <label for="phone">Teléfono / WhatsApp</label>
+                  <input type="tel" id="phone" name="phone" class="field-input" placeholder="+57 300 123 4567" autocomplete="tel">
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="industry">Sector de la empresa</label>
+                  <select id="industry" name="industry" class="field-select">
+                    <option value="Agroempresarial">Sector Agroempresarial / Agroindustria</option>
+                    <option value="Manufactura">Manufactura y Producción</option>
+                    <option value="Logística">Logística y Distribución</option>
+                    <option value="Financiero">Financiero y Fintech</option>
+                    <option value="Salud">Salud y Farmacéutica</option>
+                    <option value="Comercio">Retail y Comercio</option>
+                    <option value="Otro">Otro Sector</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="urgency">Prioridad de inicio</label>
+                  <select id="urgency" name="urgency" class="field-select">
+                    <option value="estandar">Planificado (1 a 3 meses)</option>
+                    <option value="alta" selected>Alta prioridad (&lt; 30 días)</option>
+                    <option value="inmediata">Inmediata (Fast-Track urgente)</option>
+                  </select>
+                </div>
+              </div>
+
+              <fieldset class="form-fieldset">
+                <legend>Soluciones de interés</legend>
+                <div class="form-chip-grid">
+                  <label class="form-chip">
+                    <input type="checkbox" name="services" value="data-engineering" checked>
+                    <span>01. Data Lakehouse</span>
+                  </label>
+                  <label class="form-chip">
+                    <input type="checkbox" name="services" value="bi-analytics" checked>
+                    <span>02. Tableros Ejecutivos</span>
+                  </label>
+                  <label class="form-chip">
+                    <input type="checkbox" name="services" value="ai-data-science">
+                    <span>03. IA Predictiva</span>
+                  </label>
+                  <label class="form-chip">
+                    <input type="checkbox" name="services" value="software-cloud">
+                    <span>04. Software &amp; Cloud</span>
+                  </label>
+                  <label class="form-chip">
+                    <input type="checkbox" name="services" value="process-engineering">
+                    <span>05. Procesos BPMN</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="form-field">
+                <label for="challengeDescription">¿Cuál es el principal reto o cuello de botella a resolver? <span class="req">*</span></label>
+                <textarea id="challengeDescription" name="challengeDescription" class="field-textarea" rows="3" placeholder="Ej. datos dispersos en Excel, cierres lentos, procesos manuales o pronóstico de demanda..." required></textarea>
+              </div>
+
+              <!-- Synced hidden fields from Calculator -->
+              <input type="hidden" id="dataVolumeTB" name="dataVolumeTB" value="10">
+              <input type="hidden" id="budgetCOP" name="budgetCOP" value="11400000">
+              <input type="hidden" id="budgetUSD" name="budgetUSD" value="11400000">
+
+              <button type="submit" id="submit-lead-btn" class="btn btn-primary btn-lg btn-full">
+                <span id="submit-btn-text">Generar radicado oficial y agendar sesión</span>
+                <svg class="icon-sm btn-arrow" id="submit-btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                <span id="submit-btn-spinner" class="spinner" aria-hidden="true"></span>
+              </button>
+            </form>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== FORMULARIO DE CONTACTO (SLA < 2H) ==================== -->
-    <section class="section-spacing" id="contacto">
-      <div class="container">
-        <div class="contact-split-grid">
-          <!-- Columna Izquierda: Información de Confianza -->
-          <div class="contact-info-col">
-            <span class="section-badge">Atención Comercial Inmediata</span>
-            <h2 class="contact-heading">Agendemos una sesión diagnóstica de 30 minutos</h2>
-            <p class="contact-intro">
-              Sin costo ni compromiso comercial. Evaluaremos la arquitectura de tus datos y te entregaremos una ruta clara de implementación.
-            </p>
-
-            <div class="sla-guarantee-card">
-              <div class="sla-icon">🛡️</div>
-              <div class="sla-details">
-                <strong>SLA Contractual de Contacto</strong>
-                <p>Nos comprometemos a responder tu solicitud en <strong>menos de 2 horas hábiles</strong> bajo nuestro Protocolo Oficial BPMN-01.</p>
-              </div>
-            </div>
-
-            <div class="contact-direct-items">
-              <div class="direct-item">
-                <span class="direct-icon">✉️</span>
-                <div>
-                  <span class="direct-label">Correo Oficial</span>
-                  <span class="direct-val"><a href="mailto:statsfirmco@gmail.com" style="color: inherit; text-decoration: none;">statsfirmco@gmail.com</a></span>
-                </div>
-              </div>
-              <div class="direct-item">
-                <span class="direct-icon">💬</span>
-                <div>
-                  <span class="direct-label">WhatsApp Corporativo</span>
-                  <span class="direct-val"><a href="https://wa.me/573246183578" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">+57 324 618 3578</a></span>
-                </div>
-              </div>
-              <div class="direct-item">
-                <span class="direct-icon">🔒</span>
-                <div>
-                  <span class="direct-label">Confidencialidad</span>
-                  <span class="direct-val">Firma de Acuerdo NDA antes de compartir datos</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Columna Derecha: Formulario Limpio -->
-          <div class="contact-form-col">
-            <div class="form-wrapper-card">
-              <h3 class="form-card-title">Solicitud de Diagnóstico Oficial</h3>
-              <p class="form-card-desc">Ingresa los datos para generar tu radicado comercial oficial:</p>
-
-              <div class="form-alert-error" id="form-error-box" role="alert"></div>
-
-              <form id="lead-commercial-form">
-                <div class="form-row-2">
-                  <div class="form-group">
-                    <label for="companyName">Nombre de la Empresa *</label>
-                    <input type="text" id="companyName" name="companyName" class="form-input" placeholder="Ej. Corporación Andina" required>
-                  </div>
-                  <div class="form-group">
-                    <label for="contactName">Tu Nombre y Cargo *</label>
-                    <input type="text" id="contactName" name="contactName" class="form-input" placeholder="Ej. Juan Pérez, Gerente de Operaciones" required>
-                  </div>
-                </div>
-
-                <div class="form-row-2">
-                  <div class="form-group">
-                    <label for="email">Correo Corporativo *</label>
-                    <input type="email" id="email" name="email" class="form-input" placeholder="jperez@empresa.com" required>
-                  </div>
-                  <div class="form-group">
-                    <label for="phone">Teléfono / WhatsApp</label>
-                    <input type="tel" id="phone" name="phone" class="form-input" placeholder="+57 300 123 4567">
-                  </div>
-                </div>
-
-                <div class="form-row-2">
-                  <div class="form-group">
-                    <label for="industry">Sector de la Empresa</label>
-                    <select id="industry" name="industry" class="form-select">
-                      <option value="Agroempresarial">Sector Agroempresarial / Agroindustria</option>
-                      <option value="Manufactura">Manufactura y Producción</option>
-                      <option value="Logística">Logística y Distribución</option>
-                      <option value="Financiero">Financiero y Fintech</option>
-                      <option value="Salud">Salud y Farmacéutica</option>
-                      <option value="Comercio">Retail y Comercio</option>
-                      <option value="Otro">Otro Sector</option>
-                    </select>
-                  </div>
-                  <div class="form-group">
-                    <label for="urgency">Prioridad de Inicio</label>
-                    <select id="urgency" name="urgency" class="form-select">
-                      <option value="estandar">Planificado (1 a 3 meses)</option>
-                      <option value="alta" selected>Alta Prioridad (&lt; 30 días)</option>
-                      <option value="inmediata">Inmediata (Fast-Track urgente)</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div class="form-group">
-                  <label>Soluciones de Interés (Selecciona las necesarias):</label>
-                  <div class="form-services-chips">
-                    <label class="srv-checkbox-label">
-                      <input type="checkbox" name="services" value="data-engineering" checked>
-                      <span>01. Centralización & Lakehouse</span>
-                    </label>
-                    <label class="srv-checkbox-label">
-                      <input type="checkbox" name="services" value="bi-analytics" checked>
-                      <span>02. Tableros Ejecutivos</span>
-                    </label>
-                    <label class="srv-checkbox-label">
-                      <input type="checkbox" name="services" value="ai-data-science">
-                      <span>03. Inteligencia Artificial</span>
-                    </label>
-                    <label class="srv-checkbox-label">
-                      <input type="checkbox" name="services" value="software-cloud">
-                      <span>04. Software & Cloud</span>
-                    </label>
-                    <label class="srv-checkbox-label">
-                      <input type="checkbox" name="services" value="process-engineering">
-                      <span>05. Procesos & BPMN</span>
-                    </label>
-                  </div>
-                </div>
-
-                <div class="form-group">
-                  <label for="challengeDescription">¿Cuál es el principal reto o cuello de botella a resolver? *</label>
-                  <textarea id="challengeDescription" name="challengeDescription" class="form-textarea" rows="3" placeholder="Describe brevemente la situación actual (ej. datos dispersos en Excel, reportes atrasados, procesos manuales...)" required></textarea>
-                </div>
-
-                <!-- Campos ocultos de sincronización con Cotizador -->
-                <input type="hidden" id="dataVolumeTB" name="dataVolumeTB" value="10">
-                <input type="hidden" id="budgetCOP" name="budgetCOP" value="11400000">
-                <input type="hidden" id="budgetUSD" name="budgetUSD" value="11400000">
-
-                <button type="submit" id="submit-lead-btn" class="btn btn-primary" style="width: 100%; padding: 0.95rem;">
-                  <span id="submit-btn-text">Generar Radicado Oficial y Agendar Sesión →</span>
-                  <span id="submit-btn-spinner" class="spinner" style="display: none;"></span>
-                </button>
-              </form>
-            </div>
-          </div>
+    <!-- ==================== SECCIÓN 8: FINAL CTA ==================== -->
+    <section class="section-block final-cta-section">
+      <div class="container final-cta-inner">
+        <h2 class="final-cta-title">
+          ¿Listo para decidir con <span class="text-gradient">certeza</span>?
+        </h2>
+        <p class="final-cta-copy">
+          Escríbenos y te respondemos en menos de 2 horas hábiles. Firmamos acuerdo de confidencialidad NDA antes de que compartas cualquier dato.
+        </p>
+        <div class="final-cta-actions">
+          <a href="https://wa.me/573246183578?text=Hola%20Statsfirm%20Co.%2C%20deseo%20agendar%20una%20sesi%C3%B3n%20diagn%C3%B3stica%20corporativa." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+            <span>Escribir por WhatsApp</span>
+          </a>
+          <a href="mailto:statsfirmco@gmail.com" class="btn btn-outline btn-lg">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>statsfirmco@gmail.com</span>
+          </a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ==================== MODAL DE ÉXITO (RADICADO OFICIAL) ==================== -->
-  <div class="modal-overlay" id="success-modal" role="dialog" aria-modal="true" aria-labelledby="modal-success-title">
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="#hero" class="footer-logo-seal" aria-label="Statsfirm Co. — Volver al inicio">
+        <img src="assets/logo_primary.jpg" alt="Statsfirm Co. Logotipo Oficial" class="footer-logo-img" loading="lazy">
+      </a>
+
+      <div class="footer-links">
+        <a href="mailto:statsfirmco@gmail.com" class="footer-link">statsfirmco@gmail.com</a>
+        <a href="https://wa.me/573246183578" target="_blank" rel="noopener noreferrer" class="footer-link">
+          <span>+57 324 618 3578</span>
+          <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <a href="./agrostats/" class="footer-link">
+          <span>AgroStats</span>
+          <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </div>
+
+      <p class="footer-copy">© 2026 Statsfirm Co. · Colombia · ISO/IEC 25010 &amp; DAMA-BOK</p>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL DE ÉXITO (RADICADO OFICIAL BPMN-01) ==================== -->
+  <div class="modal-overlay" id="success-modal" role="dialog" aria-modal="true" aria-labelledby="modal-success-title" hidden>
     <div class="modal-box">
-      <div class="modal-icon-wrap">✓</div>
-      <h3 id="modal-success-title" class="modal-title">¡Solicitud Radicada con Éxito!</h3>
+      <div class="modal-check-circle" aria-hidden="true">
+        <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </div>
+      <h3 id="modal-success-title" class="modal-title">Solicitud radicada con éxito</h3>
       <p class="modal-desc">
-        Tu requerimiento ha sido registrado formalmente bajo nuestro <strong>Protocolo Oficial BPMN-01</strong> y asignado para evaluación confidencial preliminar.
+        Tu requerimiento fue registrado formalmente bajo nuestro <strong>Protocolo Oficial BPMN-01</strong> para evaluación técnica confidencial.
       </p>
 
       <div class="ticket-banner">
-        <span class="ticket-header-label">Número Oficial de Radicado / Ticket</span>
-        <div class="ticket-code-row">
-          <span class="num" id="modal-ticket-id">LEAD-2026-8858</span>
-          <button type="button" class="btn-copy-code" onclick="copyTicketCode()" id="copy-ticket-btn" title="Copiar radicado">Copiar</button>
+        <span class="ticket-label">Número oficial de radicado</span>
+        <div class="ticket-row">
+          <span class="ticket-code tabular-nums" id="modal-ticket-id">LEAD-2026-8858</span>
+          <button type="button" class="btn-copy" onclick="copyTicketCode()" id="copy-ticket-btn">Copiar</button>
         </div>
       </div>
 
-      <div class="modal-meta-box">
-        <div><span class="meta-label">Empresa:</span> <strong id="modal-company-name">-</strong></div>
-        <div><span class="meta-label">Prioridad:</span> <strong id="modal-priority">-</strong></div>
-        <div><span class="meta-label">SLA de Contacto:</span> <strong id="modal-sla" class="text-emerald">-</strong></div>
+      <div class="modal-meta">
+        <div class="modal-meta-row"><span>Empresa</span><strong id="modal-company-name">—</strong></div>
+        <div class="modal-meta-row"><span>Prioridad</span><strong id="modal-priority">—</strong></div>
+        <div class="modal-meta-row"><span>SLA de contacto</span><strong id="modal-sla" class="text-brand">—</strong></div>
       </div>
 
-      <div class="modal-actions-col">
-        <button type="button" class="btn btn-primary" id="modal-email-btn" onclick="dispatchModalEmail()" style="width: 100%;">
-          <span>Despachar Copia a statsfirmco@gmail.com ✉️</span>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary btn-md btn-full" id="modal-email-btn" onclick="dispatchModalEmail()">
+          Enviar copia a statsfirmco@gmail.com
         </button>
-        <button type="button" class="btn btn-outline" id="modal-wa-btn" onclick="dispatchModalWhatsApp()" style="width: 100%;">
-          <span>Coordinar Sesión por WhatsApp Oficial (+57 324 618 3578) 💬</span>
+        <button type="button" class="btn btn-outline btn-md btn-full" id="modal-wa-btn" onclick="dispatchModalWhatsApp()">
+          Coordinar sesión por WhatsApp (+57 324 618 3578)
         </button>
       </div>
 
-      <button type="button" class="btn-modal-close" id="modal-close-btn">
-        Regresar al Sitio Web
+      <button type="button" class="modal-close-link" id="modal-close-btn">
+        Regresar al sitio web
       </button>
     </div>
   </div>
 
-  <!-- Botón Flotante Volver Arriba -->
+  <!-- Back to top button -->
   <button type="button" id="back-to-top" class="back-to-top" aria-label="Volver arriba" title="Volver al inicio" onclick="scrollToTop()">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
   </button>
 
-  <!-- Contenedor Toast Flotante -->
-  <div id="toast-container" aria-live="polite"></div>
+  <!-- Floating Toast Notifications -->
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand-col">
-          <a href="#hero" class="brand-link" style="margin-bottom: 0.75rem; display: inline-flex;">
-            <img src="assets/logo_primary.jpg" alt="Statsfirm Co." class="brand-logo" onerror="this.src='assets/logo_icon.jpg'">
-            <div class="brand-title-wrap">
-              <span class="brand-name">STATSFIRM<span class="text-cobalt"> CO.</span></span>
-              <span class="brand-sub">Precisión en Datos e IA</span>
-            </div>
-          </a>
-          <p class="footer-desc">
-            Firma de ingeniería especializada en convertir el caos de datos en rentabilidad, tableros de control en tiempo real y procesos automatizados.
-          </p>
-        </div>
-
-        <div class="footer-col">
-          <h5>Soluciones</h5>
-          <ul>
-            <li><a href="#srv-data-engineering">Data Lakehouse</a></li>
-            <li><a href="#srv-bi-analytics">Tableros Ejecutivos</a></li>
-            <li><a href="#srv-ai-data-science">IA Predictiva</a></li>
-            <li><a href="#srv-software-cloud">Software & Cloud</a></li>
-            <li><a href="#srv-process-engineering">Automatización BPMN</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h5>Firma</h5>
-          <ul>
-            <li><a href="#identidad">Propósito & Misión</a></li>
-            <li><a href="#comparativa">Impacto & Comparativa</a></li>
-            <li><a href="#modelos">Squad as a Service</a></li>
-            <li><a href="#cotizador">Calculadora de Proyecto</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h5>Contacto Inmediato</h5>
-          <ul>
-            <li><a href="mailto:statsfirmco@gmail.com">statsfirmco@gmail.com</a></li>
-            <li><a href="https://wa.me/573246183578" target="_blank" rel="noopener">+57 324 618 3578</a></li>
-            <li><a href="#contacto">SLA &lt; 2h Garantizado</a></li>
-            <li><a href="#contacto">Acuerdo NDA Confidencial</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <div>© 2026 Statsfirm Co. Todos los derechos reservados. Estándares ISO/IEC 25010 y DAMA-BOK.</div>
-        <div>Diseñado bajo principios de Usabilidad y Experiencia de Usuario (IHC).</div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Scripts -->
+  <!-- Client Engine -->
   <script src="js/main.js"></script>
 </body>
 </html>

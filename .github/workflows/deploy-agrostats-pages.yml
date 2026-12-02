@@ -1,9 +1,10 @@
-name: Deploy AgroStats GitHub Pages
+name: Deploy Statsfirm & AgroStats GitHub Pages
 
 on:
   push:
     branches: [ main ]
     paths:
+      - 'Statsfirm/landing_page/public/**'
       - 'AgroStats AndTech/docs_landing_page/**'
       - '.github/workflows/deploy-agrostats-pages.yml'
   workflow_dispatch:
@@ -31,23 +32,27 @@ jobs:
       - name: Prepare Clean Web Artifacts
         run: |
           mkdir -p _site
-          cp "AgroStats AndTech/docs_landing_page/index.html" _site/
-          cp "AgroStats AndTech/docs_landing_page/.nojekyll" _site/
-          if [ -d "AgroStats AndTech/docs_landing_page/assets" ]; then
-            cp -r "AgroStats AndTech/docs_landing_page/assets" _site/
-          fi
-          if [ -d "AgroStats AndTech/docs_landing_page/docs" ]; then
-            cp -r "AgroStats AndTech/docs_landing_page/docs" _site/
-          fi
-          if [ -d "AgroStats AndTech/docs_landing_page/bpmn" ]; then
-            cp -r "AgroStats AndTech/docs_landing_page/bpmn" _site/
-          fi
-          if [ -f "AgroStats AndTech/docs_landing_page/metadata.json" ]; then
-            cp "AgroStats AndTech/docs_landing_page/metadata.json" _site/
-          fi
-          if [ -d "Statsfirm/app/public" ]; then
-            mkdir -p _site/app
-            cp -r Statsfirm/app/public/* _site/app/
+          # Root: Statsfirm Co. Corporate Landing Page
+          cp -r Statsfirm/landing_page/public/* _site/
+          touch _site/.nojekyll
+
+          # Subpath /agrostats/: Agro Stat & Tech Co. Division
+          if [ -d "AgroStats AndTech/docs_landing_page" ]; then
+            mkdir -p _site/agrostats
+            cp "AgroStats AndTech/docs_landing_page/index.html" _site/agrostats/
+            touch _site/agrostats/.nojekyll
+            if [ -d "AgroStats AndTech/docs_landing_page/assets" ]; then
+              cp -r "AgroStats AndTech/docs_landing_page/assets" _site/agrostats/
+            fi
+            if [ -d "AgroStats AndTech/docs_landing_page/docs" ]; then
+              cp -r "AgroStats AndTech/docs_landing_page/docs" _site/agrostats/
+            fi
+            if [ -d "AgroStats AndTech/docs_landing_page/bpmn" ]; then
+              cp -r "AgroStats AndTech/docs_landing_page/bpmn" _site/agrostats/
+            fi
+            if [ -f "AgroStats AndTech/docs_landing_page/metadata.json" ]; then
+              cp "AgroStats AndTech/docs_landing_page/metadata.json" _site/agrostats/
+            fi
           fi
 
       - name: Setup GitHub Pages
@@ -72,23 +77,27 @@ jobs:
       - name: Prepare Clean Web Artifacts
         run: |
           mkdir -p _branch_site
-          cp "AgroStats AndTech/docs_landing_page/index.html" _branch_site/
-          cp "AgroStats AndTech/docs_landing_page/.nojekyll" _branch_site/
-          if [ -d "AgroStats AndTech/docs_landing_page/assets" ]; then
-            cp -r "AgroStats AndTech/docs_landing_page/assets" _branch_site/
-          fi
-          if [ -d "AgroStats AndTech/docs_landing_page/docs" ]; then
-            cp -r "AgroStats AndTech/docs_landing_page/docs" _branch_site/
-          fi
-          if [ -d "AgroStats AndTech/docs_landing_page/bpmn" ]; then
-            cp -r "AgroStats AndTech/docs_landing_page/bpmn" _branch_site/
-          fi
-          if [ -f "AgroStats AndTech/docs_landing_page/metadata.json" ]; then
-            cp "AgroStats AndTech/docs_landing_page/metadata.json" _branch_site/
-          fi
-          if [ -d "Statsfirm/app/public" ]; then
-            mkdir -p _branch_site/app
-            cp -r Statsfirm/app/public/* _branch_site/app/
+          # Root: Statsfirm Co. Corporate Landing Page
+          cp -r Statsfirm/landing_page/public/* _branch_site/
+          touch _branch_site/.nojekyll
+
+          # Subpath /agrostats/: Agro Stat & Tech Co. Division
+          if [ -d "AgroStats AndTech/docs_landing_page" ]; then
+            mkdir -p _branch_site/agrostats
+            cp "AgroStats AndTech/docs_landing_page/index.html" _branch_site/agrostats/
+            touch _branch_site/agrostats/.nojekyll
+            if [ -d "AgroStats AndTech/docs_landing_page/assets" ]; then
+              cp -r "AgroStats AndTech/docs_landing_page/assets" _branch_site/agrostats/
+            fi
+            if [ -d "AgroStats AndTech/docs_landing_page/docs" ]; then
+              cp -r "AgroStats AndTech/docs_landing_page/docs" _branch_site/agrostats/
+            fi
+            if [ -d "AgroStats AndTech/docs_landing_page/bpmn" ]; then
+              cp -r "AgroStats AndTech/docs_landing_page/bpmn" _branch_site/agrostats/
+            fi
+            if [ -f "AgroStats AndTech/docs_landing_page/metadata.json" ]; then
+              cp "AgroStats AndTech/docs_landing_page/metadata.json" _branch_site/agrostats/
+            fi
           fi
 
       - name: Deploy to gh-pages Branch
